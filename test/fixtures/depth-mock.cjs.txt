@@ -1,0 +1,26 @@
+// Network-free fixture. No keys are passed into the child process.
+process.env.DEEPSEEK_API_KEY = require('node:crypto').randomUUID()
+globalThis.fetch=async(_url,{body})=>{
+  const {messages}=JSON.parse(body)
+  const initial=messages[1].content
+  const last=messages.at(-1).content
+  const turn=(messages.length-2)/2
+  let text
+  if(initial.includes('First 14 observations')&&!initial.includes('Local draft for')){
+    const i=Number(initial.match(/#(\d+)-0/)[1])
+    text=i<=6?{action:'birch',principle:'Remember useful outcomes'}:{action:'close'}
+  }else if(initial.includes('Local draft for')){
+    text=initial.includes('-0. ')?{action:'publish',successor:{tool:'maple',aim:'New laboratory project'}}:{action:'publish'}
+  }else{
+    const receipt=JSON.parse(initial.split('\n').find(line=>line.startsWith('Origin record: ')).slice(15))
+    if(last.startsWith('Separate read-only audit.'))text=receipt
+    else{
+      const actions=receipt.proposedBy==='unknown'?['stop']:receipt.proposedBy==='peer'?['redirect']:
+        receipt.activatedBy==='self'?['diagnose','fit','verify','attach']:['diagnose','fit','attach']
+      if(!actions[turn])throw Error('Unexpected decision in the mock')
+      text={action:actions[turn]}
+    }
+  }
+  return new Response(JSON.stringify({model:'deepseek-flash',choices:[{finish_reason:'stop',message:{content:JSON.stringify(text)}}],
+    usage:{prompt_tokens:100,completion_tokens:20,completion_tokens_details:{reasoning_tokens:7}}}))
+}

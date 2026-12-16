@@ -1,0 +1,58 @@
+{
+  "name": "dsh-desire",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Compare voluntary investigation and persistence in paired DeepSeek Harness sessions",
+  "main": "src/index.js",
+  "files": [
+    "src",
+    "cordis.patch.yml",
+    "README.md",
+    "experiments/drive/lab.js",
+    "experiments/drive/episode.js",
+    "experiments/fit/expand.js",
+    "experiments/fit/named.js",
+    "experiments/fit/tasks.js"
+  ],
+  "engines": {
+    "dsh": "0.3.0-rc.2",
+    "node": "^24.22.3 || >=26.13.1"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-llm": "0.3.0-rc.2"
+  },
+  "scripts": {
+    "test": "node --test && node experiments/replay.js",
+    "project:verify": "python3 project/verify.py",
+    "probe": "node experiments/ollama.js",
+    "replay": "node experiments/replay.js",
+    "flash": "node experiments/flash-command.js",
+    "flash:study": "node experiments/flash-run.js study",
+    "flash:replay": "node experiments/flash-run.js replay",
+    "fit:replay": "node experiments/fit/run.js replay && node experiments/fit/run.js replay named && node experiments/fit/run.js replay single && node experiments/fit/analyze.js",
+    "fit:replay:300": "node experiments/fit/scale.js replay && node experiments/fit/results.js",
+    "drive:replay": "node experiments/drive/run.js replay && node experiments/drive/summarize.js",
+    "drive:recovery:replay": "node experiments/drive/recover.js replay && node experiments/drive/summarize.js resolved",
+    "state:replay": "node experiments/state/run.js replay && node experiments/state/export.js && node experiments/state/order.js replay",
+    "state:example": "node experiments/state/example.js",
+    "memory:replay": "node experiments/memory/run.js replay && node experiments/memory/repair.js replay && node experiments/memory/export.js && node experiments/memory/mentions.js",
+    "study:verify": "npm run state:replay && npm run memory:replay && python3 research/state_verify.py && python3 research/memory_verify.py",
+    "study:power": "python3 experiments/memory/power.py",
+    "continuity:verify": "python3 -B experiments/continuity/audit.py",
+    "continuity:export": "python3 -B experiments/continuity/export.py",
+    "continuity:example": "node experiments/continuity/trace.js replay",
+    "continuity:cost": "node --import ./experiments/continuity/offline.mjs experiments/continuity/meter.js"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "4.2.0",
+    "@deepseek-ai/dsh-commands": "0.3.0-rc.2",
+    "@deepseek-ai/dsh-llm": "0.3.0-rc.2",
+    "@deepseek-ai/dsh-scope": "0.3.0-rc.2"
+  }
+}

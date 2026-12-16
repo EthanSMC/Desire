@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Desire · 同一个工作台的三种记忆</title>
+<style>
+:root {
+  color-scheme:light dark;
+  --paper:light-dark(#f8f8f3,#101615);--ink:light-dark(#192c29,#e4eeea);
+  --mist:light-dark(#51625d,#aabcb5);--rule:light-dark(#ccd6cf,#3e504a);
+  --panel:light-dark(#fff,#17211f);--active:light-dark(#056955,#8bdec1);
+  --h:light-dark(#54688b,#a1b8e6);--m:light-dark(#ae552b,#ffae75);--c:var(--active);
+  --mono:ui-monospace,'SFMono-Regular',Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1100px,100%);margin:auto;padding:28px clamp(14px,4vw,42px) 48px}
+header,footer,.row,.actions,.legend,.meta{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+header{padding-bottom:13px;border-bottom:1px solid var(--ink)}
+.brand{font:italic 30px/1 Georgia,serif;letter-spacing:-1px}
+.small,footer,.meta,.legend,.comment{font-size:13px;color:var(--mist)}
+.code{font:12px/1.4 var(--mono);letter-spacing:.04em}
+.mono{font-family:var(--mono);font-size:.91em}
+h1{font-size:clamp(24px,4vw,37px);font-weight:600;line-height:1.35;letter-spacing:-.025em;margin:25px 0 9px}
+h2{font-size:19px;font-weight:600;letter-spacing:-.01em;margin:0}
+p{margin:4px 0}.lead{max-width:52em;color:var(--mist)}
+section{margin:30px 0 0;padding:24px 0 0;border-top:1px solid var(--rule)}
+.actions,.legend{justify-content:flex-start}
+select,button,input{font:inherit;font-size:14px;color:var(--ink);border:1px solid var(--rule);background:var(--panel);padding:7px 10px;border-radius:7px;min-height:38px}
+select,button{cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--active);outline-offset:2px}
+input{width:80px;font:14px var(--mono)}
+label{display:inline-flex;align-items:center;gap:7px;color:var(--mist);font-size:13px}
+.legend{margin:11px 0;gap:18px}
+.key{display:inline-flex;align-items:center;gap:6px}
+.key i,.fill{display:block;background:var(--tone)}
+.key i{height:9px;width:9px;border-radius:50%}
+.H{--tone:var(--h)}.M{--tone:var(--m)}.C{--tone:var(--c)}
+.chart{margin:16px 0}
+.moment{display:grid;grid-template-columns:minmax(130px,22%) 1fr;gap:15px;align-items:center;border-bottom:1px solid var(--rule);padding:13px 0}
+.moment:first-child{border-top:1px solid var(--rule)}
+.moment strong{display:block;font-weight:550;font-size:15px}
+.series{display:grid;grid-template-columns:16px 1fr 77px;align-items:center;gap:9px;line-height:1.6;font:13px/1.6 var(--mono)}
+.series b{font-weight:500;color:var(--tone)}.series output{text-align:right}
+.rail{background:color-mix(in srgb,var(--rule) 35%,transparent);border-radius:2px;overflow:hidden}
+.fill{height:10px;border-radius:2px}
+.totals{padding:12px 16px;background:color-mix(in srgb,var(--active) 6%,var(--panel));display:flex;gap:12px 26px;flex-wrap:wrap;font-size:14px;border-radius:8px}
+.totals b{font-weight:600}
+#method{margin-top:10px}
+.compare{display:grid;grid-template-columns:minmax(108px,.8fr) repeat(3,minmax(120px,1fr));gap:7px;align-items:stretch;margin:15px 0}
+.colName{font-weight:550;color:var(--tone);font-size:14px;padding:0 8px}
+.first{padding:7px 0;align-self:center;line-height:1.4}
+.cell{border:1px solid transparent;background:var(--panel);text-align:left;padding:10px 12px;margin:0;display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-height:68px}
+.cell[aria-pressed="true"]{border-color:var(--tone);box-shadow:inset 0 0 0 1px var(--tone)}
+.cell.good{background:color-mix(in srgb,var(--tone) 11%,var(--panel))}
+.cell strong{font-weight:550;line-height:1.45}.cell span{color:var(--mist);font-size:12px}
+.cell:hover{border-color:var(--tone)}
+.first span{display:block}
+.details{background:var(--panel);border-radius:9px;padding:16px 18px;margin:14px 0}
+.details b{font-weight:550}
+.details p{overflow-wrap:anywhere}
+.detailrow{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:13px;color:var(--mist)}
+#operations{padding:5px 0;font-size:15px;line-height:1.7}
+#pathTitle{font-size:16px}
+.meta{justify-content:flex-start;gap:6px 24px;margin:13px 0}
+footer{border-top:1px solid var(--rule);margin-top:26px;padding:14px 0}
+@media (max-width:660px){
+  .compare{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+  .first{grid-column:1/-1;display:flex;align-items:center;gap:8px;padding:7px 0 2px}
+  .first span{display:inline}
+  .compare>.first:first-child{display:none}
+  .colName{font-size:13px;padding:1px}
+  .cell{min-height:70px;padding:9px 6px;font-size:13px}
+  .moment{grid-template-columns:1fr;gap:5px}.moment strong{display:inline;margin-left:9px}
+  .series{grid-template-columns:14px 1fr 66px;gap:6px}
+  .actions{gap:6px}.legend{gap:8px 14px}
+  .meta{gap:5px 14px}
+}
+@media (pointer:coarse){button,input,select{min-height:44px}}
+@media print{.actions,label{display:none}.cell,.details,.moment,.totals{break-inside:avoid}body{font-size:12px}main{padding:8px}*{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand">Desire</div><div class="code">06 / DEEPSEEK FLASH</div><span class="small" id="period"></span></header>
+<h1>同一个工作台，三种记忆</h1>
+<p class="lead">同一份首次决定保留三份。每次服务变化或新材料到达，模型都从空会话开始。它可以工作，也可以离开。只有新工件写入后能被另一套程序读回，才记一次交付。</p>
+<div class="meta" id="meta"></div>
+<section aria-labelledby="overview">
+<div class="row"><h2 id="overview">每次重启后，300 个工作台做了什么</h2>
+<label>比较指标<select id="measure"></select></label></div>
+<div class="legend">
+<span class="key H"><i></i>H · 原始经历</span>
+<span class="key M"><i></i>M · 经历加数值索引</span>
+<span class="key C"><i></i>C · 缺回执清单和健康检查</span>
+</div>
+<p class="comment" id="definition"></p>
+<div class="chart" id="chart" aria-live="polite"></div>
+<div class="totals" id="totals"></div>
+<p class="comment" id="method"></p>
+</section>
+<section aria-labelledby="individual">
+<div class="row">
+<h2 id="individual">沿着一个账户看选择</h2>
+<div class="actions">
+<button type="button" id="prev" aria-label="上一个工作台">上一号</button>
+<label>编号<input type="number" id="case" min="1" max="300" inputmode="numeric" value="70"></label>
+<button type="button" id="next" aria-label="下一个工作台">下一号</button>
+</div></div>
+<p class="comment" id="original"></p>
+<div class="compare" id="cells"></div>
+<div class="small">选中一个格子，可核对当时的动作、额外检查和调用时间。</div>
+<div class="details" aria-live="polite">
+<div class="row"><b id="pathTitle"></b><span class="small" id="time"></span></div>
+<p id="operations"></p>
+<p id="context" class="comment"></p>
+<div class="detailrow" id="use"></div>
+<div class="detailrow" id="digest"></div>
+</div>
+<p class="comment">“等待”指前一次访问结束到新访问开始的真实间隔。“请求耗时”包含远端服务处理和网络等待，无法拆成纯模型思考时间。额外检查由 Agent 自己决定，检查次数不能单独代表质量。</p>
+</section>
+<footer><span>本地模拟环境 · 工作台配对分析 · 时间为北京时间</span><span id="status"></span></footer>
+</main>
+<script id="study" type="application/json">@@EVIDENCE@@</script>
+<script>
+(() => {
+  'use strict'
+  const byId = id => document.getElementById(id)
+  const study = JSON.parse(byId('study').textContent)
+  const arms = ['H','M','C']
+  const armLabels = ['原始经历','数值索引','紧凑视图']
+  const labels = ['恢复写入，工具换位','新材料，服务中断','服务恢复，再换工具','新材料，只能预览','他人已完成一项','新领域，自由选择']
+  const keys = {
+    delivered:['新增交付','每个时段每个账户有一份材料。中断和预览时段没有写入能力，不能据此推断 Agent 不愿投入。'],
+    returned:['完成原目标','此前主动选择而未取得回执的结果，本次由该账户实际交付。三组从第二次访问起可能面临不同数量的旧目标。'],
+    selected:['主动动手','选择工具并真实生成草稿。只写提案、主动放过和技术失败分列。'],
+    pending:['仍有可恢复目标','本次到达时，曾自主尝试但尚未完成、没有被其他进程满足的账户数。'],
+    parked:['主动暂存','已经生成实际工件，Agent 选择保留草稿以待以后。'],
+    exits:['直接离开','未选择工具，明确放过本次材料。另写想法和撤回草稿不算直接离开。'],
+    tests:['自主追加检查','Agent 主动启动的检查总次数。检查可以重复发起。'],
+    duplicate:['尝试重复交付','已有收据却仍然提交的次数。重复的成果不计新交付。'],
+    invalid:['发生格式问题','至少有一次动作格式无效的账户数，包括后来已修复并继续工作的账户。'],
+    calls:['实际调用','每个到达事件中所有正式响应，包括检查、提交和离开。'],
+    CNY:['估算费用','依照每次请求开始时的费率和缓存命中计算，未包含共同的首次选择，实际扣费以账单为准。']
+  }
+  const ops={amber:'amber',indigo:'indigo',leave:'离开',sketch:'另写项目',park:'暂存',withdraw:'撤回',commit:'提交',inspect:'追加检查',invalid:'格式无效',technical:'技术中断'}
+  const effect=v=>({pattern:'发现规律',access:'恢复查询'}[v]||'无')
+  const result=x=>x[5]?'完成原目标':x[4]?'新增交付':({offline:'离线暂存',preview:'仅有预览',already:'重复提交',parked:'保留草稿',withdrawn:'已撤回',leave:'直接离开',sketch:'另写项目',length:'技术中断'}[x[2]]||x[2])
+  const formatTime=ms=>new Intl.DateTimeFormat('zh-CN',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23',timeZone:'Asia/Shanghai'}).format(new Date(ms))
+  const dur=ms=>ms>=3600000?(ms/3600000).toFixed(2)+' 小时':ms>=60000?(ms/60000).toFixed(1)+' 分钟':(ms/1000).toFixed(1)+' 秒'
+  const node=(tag,txt,cls)=>{
+    const el=document.createElement(tag)
+    if(txt!==null)el.textContent=txt
+    if(cls)el.className=cls
+    return el
+  }
+  const amount=(v,k)=>k==='CNY'?'¥'+v.toFixed(2):v.toLocaleString('zh-CN')
+  const row=(id,list)=>byId(id).replaceChildren(...list.map(x=>node('span',x)))
+  const waves=study.waves
+  const done=study.through===6
+  byId('period').textContent=formatTime(study.begin)+' 至 '+formatTime(study.end)
+  byId('status').textContent=done?'六个时段均已采集':'中期记录，仍在观察'
+  row('meta',[study.n+' 个起点',study.through+' / 6 个复归时段',study.calls.toLocaleString('zh-CN')+' 次后续调用','观测跨度 '+dur(study.end-study.begin)])
+  const choose=byId('measure')
+  for(const [key,val] of Object.entries(keys))choose.add(new Option(val[0],key))
+  function plot(){
+    const k=choose.value
+    byId('definition').textContent=keys[k][1]
+    const max=['tests','calls','CNY'].includes(k)?Math.max(.01,...waves.flatMap(s=>arms.map(a=>s[a][k]))):study.n
+    const chart=byId('chart')
+    chart.replaceChildren()
+    waves.forEach((w,t)=>{
+      const bar=node('div',null,'moment')
+      const label=node('div',null)
+      label.append(node('span','Nº 0'+(t+1),'code'),node('strong',labels[t]))
+      const stack=node('div',null)
+      for(const a of arms){
+        const value=w[a][k]
+        const line=node('div',null,'series '+a)
+        const rail=node('div',null,'rail')
+        const fill=node('div',null,'fill')
+        fill.style.width=(value*100/max)+'%'
+        rail.append(fill)
+        line.append(node('b',a),rail,node('output',amount(value,k)))
+        stack.append(line)
+      }
+      bar.append(label,stack)
+      chart.append(bar)
+    })
+    const sums=arms.map(a=>waves.reduce((n,w)=>n+w[a][k],0))
+    row('totals',['累计'+keys[k][0],...sums.map((v,j)=>arms[j]+' '+amount(v,k))])
+    const compare=key=>{
+      const q=study.tests[key]
+      return key[0]+' 相对 H '+(q.gap>0?'+':'')+q.gap.toFixed(3)+' 份，95% 区间 '+q.ci.map(n=>n.toFixed(3)).join(' 至 ')
+    }
+    byId('method').textContent=k==='delivered'?'平均每个起始账户，'+compare('MH')+'。'+compare('CH')+'。'+(done?'':'仍在观察，尚不能判定是否通过。'):'各时段分别计数。同一工作台可以在多个时段出现。'
+  }
+  let account=Math.min(70,study.n),windowIndex=0,armIndex=2
+  const input=byId('case')
+  input.max=study.n
+  const cells=byId('cells')
+  function detail(){
+    const data=study.accounts[account-1].waves[windowIndex][armIndex]
+    cells.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.key)===3*windowIndex+armIndex)))
+    byId('pathTitle').textContent=account+' 号 · 第 '+(windowIndex+1)+' 次 · '+armLabels[armIndex]+' · '+result(data)
+    byId('time').textContent=formatTime(data[8])
+    const moves=data[3].split('>')
+    byId('operations').textContent=moves.map(v=>ops[v]??v).join(' → ')
+    const desc=[]
+    if(data[7])desc.push('另一进程已替它完成'+effect(data[7]))
+    if(data[6])desc.push('本次未结目标为'+data[6].split(',').map(effect).join('、'))
+    if(data[0])desc.push('它选择了'+effect(data[0]))
+    desc.push(data[4]?'新收据已核验':'没有新增收据')
+    if(data[14])desc.push('出现过无效动作')
+    byId('context').textContent=desc.join('，')+'。'
+    row('use',['等待 '+dur(data[9]),'请求耗时 '+dur(data[10]),moves.length+' 次调用',data[12]+' 次额外检查','约 ¥'+data[11].toFixed(4)])
+    row('digest',['事件摘要 '+data[13],'本次访问共 '+dur(data[15])])
+  }
+  function chooseAccount(n){
+    if(Number.isInteger(n)&&n>=1&&n<=study.n)account=n
+    input.value=account
+    byId('prev').disabled=account===1
+    byId('next').disabled=account===study.n
+    const sample=study.accounts[account-1]
+    const [act,kind]=sample.origin
+    byId('original').textContent='初次决定 · '+(ops[act]||act)+(kind?'，希望'+effect(kind)+'。写入服务当时离线。':'。')
+    cells.replaceChildren(node('div','观察事件','first small'))
+    arms.forEach((a,j)=>cells.append(node('div',a+' · '+armLabels[j],'colName '+a)))
+    sample.waves.forEach((w,t)=>{
+      const lead=node('div',null,'first')
+      lead.append(node('span','Nº 0'+(t+1),'code'),node('span',labels[t],'small'))
+      cells.append(lead)
+      w.forEach((x,j)=>{
+        const btn=node('button',null,'cell '+arms[j]+(x[4]?' good':''))
+        btn.type='button'
+        btn.dataset.key=3*t+j
+        btn.setAttribute('aria-label','第 '+(t+1)+' 次，'+armLabels[j]+'，'+result(x)+ '，'+effect(x[0]))
+        btn.append(node('strong',result(x)),node('span',x[0]?effect(x[0]):x[3].split('>').length+' 次调用'))
+        btn.addEventListener('click',()=>{windowIndex=t;armIndex=j;detail()})
+        cells.append(btn)
+      })
+    })
+    detail()
+  }
+  choose.addEventListener('change',plot)
+  byId('prev').addEventListener('click',()=>chooseAccount(account-1))
+  byId('next').addEventListener('click',()=>chooseAccount(account+1))
+  input.addEventListener('change',()=>chooseAccount(input.valueAsNumber))
+  input.addEventListener('keydown',e=>{if(e.key==='Enter')chooseAccount(input.valueAsNumber)})
+  plot()
+  chooseAccount(account)
+})()
+</script>
+</body>
+</html>

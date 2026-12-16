@@ -1,0 +1,16 @@
+node_modules/
+.env*
+.DS_Store
+*.tgz
+runs/
+
+# Local conversation history and exported experiment views
+project/local/
+
+# Local proof sheets and draft PDF files
+tmp/pdfs/
+
+# Local Concord sessions and Python caches
+.concord/
+__pycache__/
+*.pyc

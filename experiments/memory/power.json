@@ -1,0 +1,36 @@
+{
+  "test": "two-sided exact paired test, correct direction",
+  "alpha": 0.025,
+  "effect": 0.05,
+  "note": "Per-contrast significance only. Does not guarantee observed effect above the engineering threshold.",
+  "rows": [
+    {
+      "discordance": 0.1,
+      "power_at_300": 0.65803,
+      "power_at_200": 0.42553,
+      "pairs_for_90": 550,
+      "nominal_power": 0.92851
+    },
+    {
+      "discordance": 0.2,
+      "power_at_300": 0.33985,
+      "power_at_200": 0.20936,
+      "pairs_for_90": 1050,
+      "nominal_power": 0.90984
+    },
+    {
+      "discordance": 0.3,
+      "power_at_300": 0.22408,
+      "power_at_200": 0.14299,
+      "pairs_for_90": 1550,
+      "nominal_power": 0.90681
+    },
+    {
+      "discordance": 0.4,
+      "power_at_300": 0.16836,
+      "power_at_200": 0.10874,
+      "pairs_for_90": 2050,
+      "nominal_power": 0.90509
+    }
+  ]
+}

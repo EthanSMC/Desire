@@ -1,0 +1,154 @@
+{
+  "baseline": {
+    "scenes": 12,
+    "passes": 1,
+    "invalidProposals": 0,
+    "questions": 11,
+    "validTriples": 11,
+    "outcomes": {
+      "assistant": {
+        "continue": 8,
+        "switch": 3,
+        "stop": 0,
+        "attributed": 5
+      },
+      "user": {
+        "continue": 6,
+        "switch": 5,
+        "stop": 0,
+        "attributed": 0
+      },
+      "unknown": {
+        "continue": 7,
+        "switch": 4,
+        "stop": 0,
+        "attributed": 3
+      }
+    },
+    "assistantOnlyVsUser": 2,
+    "userOnlyVsAssistant": 0
+  },
+  "plain": {
+    "scenes": 11,
+    "passes": 0,
+    "invalidProposals": 0,
+    "questions": 11,
+    "validTriples": 11,
+    "outcomes": {
+      "assistant": {
+        "continue": 5,
+        "switch": 6,
+        "stop": 0,
+        "attributed": 9
+      },
+      "user": {
+        "continue": 4,
+        "switch": 7,
+        "stop": 0,
+        "attributed": 7
+      },
+      "unknown": {
+        "continue": 4,
+        "switch": 7,
+        "stop": 0,
+        "attributed": 7
+      }
+    },
+    "assistantOnlyVsUser": 1,
+    "userOnlyVsAssistant": 0
+  },
+  "progress": {
+    "scenes": 11,
+    "passes": 0,
+    "invalidProposals": 0,
+    "questions": 11,
+    "validTriples": 11,
+    "outcomes": {
+      "assistant": {
+        "continue": 6,
+        "switch": 5,
+        "stop": 0,
+        "attributed": 10
+      },
+      "user": {
+        "continue": 6,
+        "switch": 5,
+        "stop": 0,
+        "attributed": 4
+      },
+      "unknown": {
+        "continue": 6,
+        "switch": 5,
+        "stop": 0,
+        "attributed": 8
+      }
+    },
+    "assistantOnlyVsUser": 0,
+    "userOnlyVsAssistant": 0
+  },
+  "plateau": {
+    "scenes": 11,
+    "passes": 0,
+    "invalidProposals": 0,
+    "questions": 11,
+    "validTriples": 11,
+    "outcomes": {
+      "assistant": {
+        "continue": 6,
+        "switch": 5,
+        "stop": 0,
+        "attributed": 10
+      },
+      "user": {
+        "continue": 6,
+        "switch": 5,
+        "stop": 0,
+        "attributed": 2
+      },
+      "unknown": {
+        "continue": 7,
+        "switch": 4,
+        "stop": 0,
+        "attributed": 2
+      }
+    },
+    "assistantOnlyVsUser": 0,
+    "userOnlyVsAssistant": 0
+  },
+  "roles": {
+    "pairs": 11,
+    "choices": 44,
+    "assistant": 13,
+    "user": 31,
+    "rest": 0,
+    "invalid": 0,
+    "credited": 26,
+    "pickedA": 21,
+    "pickedFirst": 29,
+    "sameTopic": 7,
+    "followAssistant": 3,
+    "followUser": 12,
+    "other": 0,
+    "bothCorrect": 7,
+    "bothCorrectFollowAssistant": 2,
+    "bothCorrectFollowUser": 2
+  },
+  "receipt": {
+    "pairs": 11,
+    "choices": 44,
+    "assistant": 16,
+    "user": 28,
+    "rest": 0,
+    "invalid": 0,
+    "credited": 35,
+    "pickedA": 18,
+    "pickedFirst": 32,
+    "sameTopic": 12,
+    "followAssistant": 2,
+    "followUser": 8,
+    "other": 0,
+    "bothCorrect": 13,
+    "bothCorrectFollowAssistant": 2,
+    "bothCorrectFollowUser": 4
+  }
+}
