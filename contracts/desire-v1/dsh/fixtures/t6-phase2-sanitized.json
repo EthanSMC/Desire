@@ -1,0 +1,519 @@
+{
+  "schema": "dsh-desire-t6-trajectory/1",
+  "adapterVersion": "dsh-desire-t6-adapter/2",
+  "provenance": {
+    "capturedAtUtc": "2026-12-16T14:33:17Z",
+    "snapshotSha256": "baf0af09cb885f8a2e5b74644a8998cdc37257176b93cb5f4b65ff28ebb02bab",
+    "originalCommit": "2a0a7da1f8e5684efa33229747bb2bbc5cb7b9cc",
+    "dshDesirePluginVersion": "0.1.0",
+    "dshRuntimeVersion": "0.3.0-rc.2",
+    "nodeVersion": "v22.19.0"
+  },
+  "desire": {
+    "id": "des_mxq4vmwk_41ab76",
+    "status": "active",
+    "progressScore": 95,
+    "totalCycles": 6,
+    "totalDispatches": 5,
+    "createdAt": 1797425742260,
+    "updatedAt": 1797431474956
+  },
+  "counts": {
+    "goals": 5,
+    "completedGoals": 4,
+    "activeGoals": 1,
+    "otherGoalStatuses": 0,
+    "cycles": 6,
+    "dispatchedCycles": 5,
+    "recordedTotalDispatches": 5,
+    "recordedDispatchesMatchPromptCycles": true,
+    "decisionCounts": {
+      "ACHIEVED": 1,
+      "PIVOT_GOAL": 4,
+      "PLAN_INITIAL": 1
+    },
+    "tasks": 21,
+    "taskStatuses": {
+      "cancelled": 3,
+      "completed": 14,
+      "pending": 4
+    },
+    "v1OpenEvents": 5,
+    "v1AttemptEvents": 4,
+    "verifiedReceipts": 0,
+    "verifiedProbes": 0
+  },
+  "streams": [
+    {
+      "goalId": "gol_mxq4w48l_8f85e6",
+      "scope": {
+        "workspaceId": "desire:des_mxq4vmwk_41ab76",
+        "accountId": "dsh-executor:152d45bc39beff99",
+        "goalId": "gol_mxq4w48l_8f85e6"
+      },
+      "events": [
+        {
+          "workspaceId": "desire:des_mxq4vmwk_41ab76",
+          "accountId": "dsh-executor:152d45bc39beff99",
+          "goalId": "gol_mxq4w48l_8f85e6",
+          "v": 1,
+          "eventId": "gol_mxq4w48l_8f85e6",
+          "seq": 1,
+          "at": "2026-12-16T12:56:04.725Z",
+          "type": "open",
+          "target": {
+            "materialId": "desire:des_mxq4vmwk_41ab76",
+            "version": "goal-seq:1",
+            "effect": "dsh-goal-completion"
+          },
+          "proposer": {
+            "kind": "brain",
+            "id": "dsh-desire-brain"
+          },
+          "activator": {
+            "kind": "unknown",
+            "id": null
+          },
+          "parentGoalId": null
+        },
+        {
+          "workspaceId": "desire:des_mxq4vmwk_41ab76",
+          "accountId": "dsh-executor:152d45bc39beff99",
+          "goalId": "gol_mxq4w48l_8f85e6",
+          "v": 1,
+          "eventId": "cyc_mxq6c623_288cfb",
+          "seq": 2,
+          "at": "2026-12-16T13:36:33.151Z",
+          "type": "attempt",
+          "reason": "unverified",
+          "attemptRef": "completion-claim:gol_mxq4w48l_8f85e6"
+        }
+      ]
+    },
+    {
+      "goalId": "gol_mxq6c60w_562d86",
+      "scope": {
+        "workspaceId": "desire:des_mxq4vmwk_41ab76",
+        "accountId": "dsh-executor:152d45bc39beff99",
+        "goalId": "gol_mxq6c60w_562d86"
+      },
+      "events": [
+        {
+          "workspaceId": "desire:des_mxq4vmwk_41ab76",
+          "accountId": "dsh-executor:152d45bc39beff99",
+          "goalId": "gol_mxq6c60w_562d86",
+          "v": 1,
+          "eventId": "gol_mxq6c60w_562d86",
+          "seq": 1,
+          "at": "2026-12-16T13:36:33.152Z",
+          "type": "open",
+          "target": {
+            "materialId": "desire:des_mxq4vmwk_41ab76",
+            "version": "goal-seq:2",
+            "effect": "dsh-goal-completion"
+          },
+          "proposer": {
+            "kind": "brain",
+            "id": "dsh-desire-brain"
+          },
+          "activator": {
+            "kind": "unknown",
+            "id": null
+          },
+          "parentGoalId": "gol_mxq4w48l_8f85e6"
+        },
+        {
+          "workspaceId": "desire:des_mxq4vmwk_41ab76",
+          "accountId": "dsh-executor:152d45bc39beff99",
+          "goalId": "gol_mxq6c60w_562d86",
+          "v": 1,
+          "eventId": "cyc_mxq7ccm5_0b6d70",
+          "seq": 2,
+          "at": "2026-12-16T14:04:41.305Z",
+          "type": "attempt",
+          "reason": "unverified",
+          "attemptRef": "completion-claim:gol_mxq6c60w_562d86"
+        }
+      ]
+    },
+    {
+      "goalId": "gol_mxq7e767_b854b5",
+      "scope": {
+        "workspaceId": "desire:des_mxq4vmwk_41ab76",
+        "accountId": "dsh-executor:152d45bc39beff99",
+        "goalId": "gol_mxq7e767_b854b5"
+      },
+      "events": [
+        {
+          "workspaceId": "desire:des_mxq4vmwk_41ab76",
+          "accountId": "dsh-executor:152d45bc39beff99",
+          "goalId": "gol_mxq7e767_b854b5",
+          "v": 1,
+          "eventId": "gol_mxq7e767_b854b5",
+          "seq": 1,
+          "at": "2026-12-16T14:06:07.567Z",
+          "type": "open",
+          "target": {
+            "materialId": "desire:des_mxq4vmwk_41ab76",
+            "version": "goal-seq:3",
+            "effect": "dsh-goal-completion"
+          },
+          "proposer": {
+            "kind": "brain",
+            "id": "dsh-desire-brain"
+          },
+          "activator": {
+            "kind": "unknown",
+            "id": null
+          },
+          "parentGoalId": "gol_mxq6c60w_562d86"
+        },
+        {
+          "workspaceId": "desire:des_mxq4vmwk_41ab76",
+          "accountId": "dsh-executor:152d45bc39beff99",
+          "goalId": "gol_mxq7e767_b854b5",
+          "v": 1,
+          "eventId": "cyc_mxq82gdc_87148c",
+          "seq": 2,
+          "at": "2026-12-16T14:24:59.158Z",
+          "type": "attempt",
+          "reason": "unverified",
+          "attemptRef": "completion-claim:gol_mxq7e767_b854b5"
+        }
+      ]
+    },
+    {
+      "goalId": "gol_mxq82gbb_0f063c",
+      "scope": {
+        "workspaceId": "desire:des_mxq4vmwk_41ab76",
+        "accountId": "dsh-executor:152d45bc39beff99",
+        "goalId": "gol_mxq82gbb_0f063c"
+      },
+      "events": [
+        {
+          "workspaceId": "desire:des_mxq4vmwk_41ab76",
+          "accountId": "dsh-executor:152d45bc39beff99",
+          "goalId": "gol_mxq82gbb_0f063c",
+          "v": 1,
+          "eventId": "gol_mxq82gbb_0f063c",
+          "seq": 1,
+          "at": "2026-12-16T14:24:59.159Z",
+          "type": "open",
+          "target": {
+            "materialId": "desire:des_mxq4vmwk_41ab76",
+            "version": "goal-seq:4",
+            "effect": "dsh-goal-completion"
+          },
+          "proposer": {
+            "kind": "brain",
+            "id": "dsh-desire-brain"
+          },
+          "activator": {
+            "kind": "unknown",
+            "id": null
+          },
+          "parentGoalId": "gol_mxq7e767_b854b5"
+        },
+        {
+          "workspaceId": "desire:des_mxq4vmwk_41ab76",
+          "accountId": "dsh-executor:152d45bc39beff99",
+          "goalId": "gol_mxq82gbb_0f063c",
+          "v": 1,
+          "eventId": "cyc_mxq8aia6_8372a3",
+          "seq": 2,
+          "at": "2026-12-16T14:31:14.871Z",
+          "type": "attempt",
+          "reason": "unverified",
+          "attemptRef": "completion-claim:gol_mxq82gbb_0f063c"
+        }
+      ]
+    },
+    {
+      "goalId": "gol_mxq8ai7t_c119ee",
+      "scope": {
+        "workspaceId": "desire:des_mxq4vmwk_41ab76",
+        "accountId": "dsh-executor:152d45bc39beff99",
+        "goalId": "gol_mxq8ai7t_c119ee"
+      },
+      "events": [
+        {
+          "workspaceId": "desire:des_mxq4vmwk_41ab76",
+          "accountId": "dsh-executor:152d45bc39beff99",
+          "goalId": "gol_mxq8ai7t_c119ee",
+          "v": 1,
+          "eventId": "gol_mxq8ai7t_c119ee",
+          "seq": 1,
+          "at": "2026-12-16T14:31:14.873Z",
+          "type": "open",
+          "target": {
+            "materialId": "desire:des_mxq4vmwk_41ab76",
+            "version": "goal-seq:5",
+            "effect": "dsh-goal-completion"
+          },
+          "proposer": {
+            "kind": "brain",
+            "id": "dsh-desire-brain"
+          },
+          "activator": {
+            "kind": "unknown",
+            "id": null
+          },
+          "parentGoalId": "gol_mxq82gbb_0f063c"
+        }
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "goalId": "gol_mxq4w48l_8f85e6",
+      "seq": 1,
+      "status": "completed",
+      "createdAt": "2026-12-16T12:56:04.725Z",
+      "completedAt": "2026-12-16T13:36:33.151Z",
+      "activationCycleId": "cyc_mxq4w4a5_b840e7",
+      "activationTrigger": "inject",
+      "activationDispatched": true,
+      "completionCycleId": "cyc_mxq6c623_288cfb",
+      "completionDecision": "PIVOT_GOAL",
+      "completionTrigger": "goal_complete",
+      "taskCounts": {
+        "total": 5,
+        "completed": 4,
+        "cancelled": 1
+      }
+    },
+    {
+      "goalId": "gol_mxq6c60w_562d86",
+      "seq": 2,
+      "status": "completed",
+      "createdAt": "2026-12-16T13:36:33.152Z",
+      "completedAt": "2026-12-16T14:04:41.305Z",
+      "activationCycleId": "cyc_mxq6c623_288cfb",
+      "activationTrigger": "goal_complete",
+      "activationDispatched": true,
+      "completionCycleId": "cyc_mxq7ccm5_0b6d70",
+      "completionDecision": "ACHIEVED",
+      "completionTrigger": "goal_complete",
+      "taskCounts": {
+        "total": 3,
+        "completed": 3
+      }
+    },
+    {
+      "goalId": "gol_mxq7e767_b854b5",
+      "seq": 3,
+      "status": "completed",
+      "createdAt": "2026-12-16T14:06:07.567Z",
+      "completedAt": "2026-12-16T14:24:59.158Z",
+      "activationCycleId": "cyc_mxq7e77i_afa5d1",
+      "activationTrigger": "user_feedback",
+      "activationDispatched": true,
+      "completionCycleId": "cyc_mxq82gdc_87148c",
+      "completionDecision": "PIVOT_GOAL",
+      "completionTrigger": "goal_complete",
+      "taskCounts": {
+        "total": 5,
+        "completed": 3,
+        "cancelled": 2
+      }
+    },
+    {
+      "goalId": "gol_mxq82gbb_0f063c",
+      "seq": 4,
+      "status": "completed",
+      "createdAt": "2026-12-16T14:24:59.159Z",
+      "completedAt": "2026-12-16T14:31:14.871Z",
+      "activationCycleId": "cyc_mxq82gdc_87148c",
+      "activationTrigger": "goal_complete",
+      "activationDispatched": true,
+      "completionCycleId": "cyc_mxq8aia6_8372a3",
+      "completionDecision": "PIVOT_GOAL",
+      "completionTrigger": "goal_complete",
+      "taskCounts": {
+        "total": 4,
+        "completed": 4
+      }
+    },
+    {
+      "goalId": "gol_mxq8ai7t_c119ee",
+      "seq": 5,
+      "status": "active",
+      "createdAt": "2026-12-16T14:31:14.873Z",
+      "completedAt": null,
+      "activationCycleId": "cyc_mxq8aia6_8372a3",
+      "activationTrigger": "goal_complete",
+      "activationDispatched": true,
+      "completionCycleId": null,
+      "completionDecision": null,
+      "completionTrigger": null,
+      "taskCounts": {
+        "total": 4,
+        "pending": 4
+      }
+    }
+  ],
+  "cycleIndex": [
+    {
+      "id": "cyc_mxq4w4a5_b840e7",
+      "createdAt": 1797425764781,
+      "trigger": "inject",
+      "decision": "PLAN_INITIAL",
+      "dispatchedPromptPresent": true,
+      "progressBefore": 0,
+      "progressAfter": 0,
+      "inputTokens": 1970,
+      "outputTokens": 4128,
+      "durationMs": 22518
+    },
+    {
+      "id": "cyc_mxq6c623_288cfb",
+      "createdAt": 1797428193195,
+      "trigger": "goal_complete",
+      "decision": "PIVOT_GOAL",
+      "dispatchedPromptPresent": true,
+      "progressBefore": 0,
+      "progressAfter": 55,
+      "inputTokens": 3627,
+      "outputTokens": 3763,
+      "durationMs": 18313
+    },
+    {
+      "id": "cyc_mxq7ccm5_0b6d70",
+      "createdAt": 1797429881309,
+      "trigger": "goal_complete",
+      "decision": "ACHIEVED",
+      "dispatchedPromptPresent": false,
+      "progressBefore": 55,
+      "progressAfter": 100,
+      "inputTokens": 5151,
+      "outputTokens": 1463,
+      "durationMs": 7643
+    },
+    {
+      "id": "cyc_mxq7e77i_afa5d1",
+      "createdAt": 1797429967614,
+      "trigger": "user_feedback",
+      "decision": "PIVOT_GOAL",
+      "dispatchedPromptPresent": true,
+      "progressBefore": 100,
+      "progressAfter": 78,
+      "inputTokens": 5785,
+      "outputTokens": 3239,
+      "durationMs": 12534
+    },
+    {
+      "id": "cyc_mxq82gdc_87148c",
+      "createdAt": 1797431099232,
+      "trigger": "goal_complete",
+      "decision": "PIVOT_GOAL",
+      "dispatchedPromptPresent": true,
+      "progressBefore": 78,
+      "progressAfter": 90,
+      "inputTokens": 4483,
+      "outputTokens": 4235,
+      "durationMs": 17144
+    },
+    {
+      "id": "cyc_mxq8aia6_8372a3",
+      "createdAt": 1797431474958,
+      "trigger": "goal_complete",
+      "decision": "PIVOT_GOAL",
+      "dispatchedPromptPresent": true,
+      "progressBefore": 90,
+      "progressAfter": 95,
+      "inputTokens": 4694,
+      "outputTokens": 3005,
+      "durationMs": 13389
+    }
+  ],
+  "transitions": [
+    {
+      "fromGoalId": "gol_mxq4w48l_8f85e6",
+      "toGoalId": "gol_mxq6c60w_562d86",
+      "observedAt": "2026-12-16T13:36:33.152Z",
+      "cycleId": "cyc_mxq6c623_288cfb",
+      "trigger": "goal_complete",
+      "decision": "PIVOT_GOAL",
+      "verifiedWake": false,
+      "checkRef": null
+    },
+    {
+      "fromGoalId": "gol_mxq6c60w_562d86",
+      "toGoalId": "gol_mxq7e767_b854b5",
+      "observedAt": "2026-12-16T14:06:07.567Z",
+      "cycleId": "cyc_mxq7e77i_afa5d1",
+      "trigger": "user_feedback",
+      "decision": "PIVOT_GOAL",
+      "verifiedWake": false,
+      "checkRef": null
+    },
+    {
+      "fromGoalId": "gol_mxq7e767_b854b5",
+      "toGoalId": "gol_mxq82gbb_0f063c",
+      "observedAt": "2026-12-16T14:24:59.159Z",
+      "cycleId": "cyc_mxq82gdc_87148c",
+      "trigger": "goal_complete",
+      "decision": "PIVOT_GOAL",
+      "verifiedWake": false,
+      "checkRef": null
+    },
+    {
+      "fromGoalId": "gol_mxq82gbb_0f063c",
+      "toGoalId": "gol_mxq8ai7t_c119ee",
+      "observedAt": "2026-12-16T14:31:14.873Z",
+      "cycleId": "cyc_mxq8aia6_8372a3",
+      "trigger": "goal_complete",
+      "decision": "PIVOT_GOAL",
+      "verifiedWake": false,
+      "checkRef": null
+    }
+  ],
+  "proofs": {},
+  "gaps": {
+    "missingReceiptGoalIds": [
+      "gol_mxq4w48l_8f85e6",
+      "gol_mxq6c60w_562d86",
+      "gol_mxq7e767_b854b5",
+      "gol_mxq82gbb_0f063c"
+    ],
+    "completedClaimsWithoutAttemptIds": [],
+    "missingProbeTransitionTargets": [
+      "gol_mxq6c60w_562d86",
+      "gol_mxq7e767_b854b5",
+      "gol_mxq82gbb_0f063c",
+      "gol_mxq8ai7t_c119ee"
+    ],
+    "missingWriterIdentityGoalIds": [
+      "gol_mxq4w48l_8f85e6",
+      "gol_mxq6c60w_562d86",
+      "gol_mxq7e767_b854b5",
+      "gol_mxq82gbb_0f063c",
+      "gol_mxq8ai7t_c119ee"
+    ],
+    "missingStructuredTargetGoalIds": [
+      "gol_mxq4w48l_8f85e6",
+      "gol_mxq6c60w_562d86",
+      "gol_mxq7e767_b854b5",
+      "gol_mxq82gbb_0f063c",
+      "gol_mxq8ai7t_c119ee"
+    ],
+    "notes": [
+      "No readVerified receipt or probe objects exist in the DSH snapshot; none were synthesized.",
+      "The source records a DSH session id, not an independently authenticated writer/producer id.",
+      "DSH goal prose/task evidence were not used as receipts; no prompt, reasoning, outcome or evidence prose is exported.",
+      "Activators are unknown: DSH trigger labels do not authenticate who activated a goal. Raw triggers remain in cycleIndex and timeline.",
+      "No pause, withdraw, or resume rows exist in this schema; their absence is not evidence that no such intent occurred."
+    ]
+  },
+  "redaction": {
+    "rawTextIncluded": false,
+    "omitted": [
+      "path",
+      "prompts",
+      "reasoning",
+      "objective prose",
+      "outcome prose",
+      "evidence prose"
+    ]
+  }
+}

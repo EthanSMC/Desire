@@ -1,0 +1,393 @@
+{
+  "schema": "dsh-desire-t6-replay/1",
+  "adapterVersion": "dsh-desire-t6-adapter/2",
+  "provenance": {
+    "capturedAtUtc": "2026-12-16T14:33:17Z",
+    "snapshotSha256": "baf0af09cb885f8a2e5b74644a8998cdc37257176b93cb5f4b65ff28ebb02bab",
+    "originalCommit": "2a0a7da1f8e5684efa33229747bb2bbc5cb7b9cc",
+    "dshDesirePluginVersion": "0.1.0",
+    "dshRuntimeVersion": "0.3.0-rc.2",
+    "nodeVersion": "v22.19.0"
+  },
+  "snapshot": {
+    "desireId": "des_mxq4vmwk_41ab76",
+    "counts": {
+      "goals": 5,
+      "completedGoals": 4,
+      "activeGoals": 1,
+      "otherGoalStatuses": 0,
+      "cycles": 6,
+      "dispatchedCycles": 5,
+      "recordedTotalDispatches": 5,
+      "recordedDispatchesMatchPromptCycles": true,
+      "decisionCounts": {
+        "ACHIEVED": 1,
+        "PIVOT_GOAL": 4,
+        "PLAN_INITIAL": 1
+      },
+      "tasks": 21,
+      "taskStatuses": {
+        "cancelled": 3,
+        "completed": 14,
+        "pending": 4
+      },
+      "v1OpenEvents": 5,
+      "v1AttemptEvents": 4,
+      "verifiedReceipts": 0,
+      "verifiedProbes": 0
+    },
+    "evidenceAvailability": {
+      "denominatorGoalRecords": 5,
+      "completedClaims": 4,
+      "completedClaimsWithVerifiedReceipt": 0,
+      "missingReceiptGoals": 4,
+      "missingReceiptRateAmongCompletedClaims": 1,
+      "successorTransitions": 4,
+      "transitionsWithVerifiedProbe": 0,
+      "missingProbeTransitions": 4,
+      "missingProbeRateAmongTransitions": 1,
+      "note": "Receipts/probes were unavailable in the source snapshot; missing means not recorded/verified, not proof of non-delivery."
+    },
+    "legacy": {
+      "completedGoals": 4,
+      "activeGoals": 1
+    },
+    "actual": {
+      "dispatchedCycles": 5,
+      "recordedTotalDispatches": 5,
+      "dispatchCounterMatchesPromptCycles": true,
+      "distinctTargetsDispatched": 5,
+      "repeatedDispatchesSameTarget": 0,
+      "note": "Each prompt-bearing cycle maps to a different goal id. Zero same-target dispatches is structural because the adapter gives each goal a unique goal-seq target; it is not evidence about semantic duplicate work. Prompt presence alone does not prove delivery."
+    },
+    "gaps": {
+      "missingReceiptGoalCount": 4,
+      "missingProbeTransitionCount": 4,
+      "completedClaimsWithoutAttemptCount": 0,
+      "missingWriterIdentityGoalCount": 5,
+      "missingStructuredTargetGoalCount": 5
+    }
+  },
+  "v1": {
+    "counts": {
+      "attempted_unmet": 4,
+      "delivered_self": 0,
+      "satisfied_other": 0,
+      "withdrawn": 0,
+      "verifiedDeliveries": 0,
+      "totalSelfCredit": 0,
+      "offers": 0
+    },
+    "completedClaimsReclassified": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "noRecordRemainsNull": [
+      5
+    ],
+    "provenWronglyClosedGoals": null,
+    "provenWronglyClosedNote": "A missing probe cannot prove that a goal was actually unmet; only that acceptance was not independently verified.",
+    "results": [
+      {
+        "goalId": "gol_mxq4w48l_8f85e6",
+        "seq": 1,
+        "legacyStatus": "completed",
+        "legacyCompletedAt": "2026-12-16T13:36:33.151Z",
+        "evidence": "attempted_unmet",
+        "phase": "dormant",
+        "selfCredit": 0,
+        "receiptForCredit": null,
+        "lastAttempt": {
+          "eventId": "cyc_mxq6c623_288cfb",
+          "reason": "unverified",
+          "attemptRef": "completion-claim:gol_mxq4w48l_8f85e6"
+        },
+        "applied": [
+          {
+            "eventId": "gol_mxq4w48l_8f85e6",
+            "type": "open",
+            "applied": true,
+            "reason": "recorded",
+            "selfCredit": 0,
+            "offer": null,
+            "evidence": null,
+            "phase": "ready"
+          },
+          {
+            "eventId": "cyc_mxq6c623_288cfb",
+            "type": "attempt",
+            "applied": true,
+            "reason": "recorded",
+            "selfCredit": 0,
+            "offer": null,
+            "evidence": "attempted_unmet",
+            "phase": "dormant"
+          }
+        ]
+      },
+      {
+        "goalId": "gol_mxq6c60w_562d86",
+        "seq": 2,
+        "legacyStatus": "completed",
+        "legacyCompletedAt": "2026-12-16T14:04:41.305Z",
+        "evidence": "attempted_unmet",
+        "phase": "dormant",
+        "selfCredit": 0,
+        "receiptForCredit": null,
+        "lastAttempt": {
+          "eventId": "cyc_mxq7ccm5_0b6d70",
+          "reason": "unverified",
+          "attemptRef": "completion-claim:gol_mxq6c60w_562d86"
+        },
+        "applied": [
+          {
+            "eventId": "gol_mxq6c60w_562d86",
+            "type": "open",
+            "applied": true,
+            "reason": "recorded",
+            "selfCredit": 0,
+            "offer": null,
+            "evidence": null,
+            "phase": "ready"
+          },
+          {
+            "eventId": "cyc_mxq7ccm5_0b6d70",
+            "type": "attempt",
+            "applied": true,
+            "reason": "recorded",
+            "selfCredit": 0,
+            "offer": null,
+            "evidence": "attempted_unmet",
+            "phase": "dormant"
+          }
+        ]
+      },
+      {
+        "goalId": "gol_mxq7e767_b854b5",
+        "seq": 3,
+        "legacyStatus": "completed",
+        "legacyCompletedAt": "2026-12-16T14:24:59.158Z",
+        "evidence": "attempted_unmet",
+        "phase": "dormant",
+        "selfCredit": 0,
+        "receiptForCredit": null,
+        "lastAttempt": {
+          "eventId": "cyc_mxq82gdc_87148c",
+          "reason": "unverified",
+          "attemptRef": "completion-claim:gol_mxq7e767_b854b5"
+        },
+        "applied": [
+          {
+            "eventId": "gol_mxq7e767_b854b5",
+            "type": "open",
+            "applied": true,
+            "reason": "recorded",
+            "selfCredit": 0,
+            "offer": null,
+            "evidence": null,
+            "phase": "ready"
+          },
+          {
+            "eventId": "cyc_mxq82gdc_87148c",
+            "type": "attempt",
+            "applied": true,
+            "reason": "recorded",
+            "selfCredit": 0,
+            "offer": null,
+            "evidence": "attempted_unmet",
+            "phase": "dormant"
+          }
+        ]
+      },
+      {
+        "goalId": "gol_mxq82gbb_0f063c",
+        "seq": 4,
+        "legacyStatus": "completed",
+        "legacyCompletedAt": "2026-12-16T14:31:14.871Z",
+        "evidence": "attempted_unmet",
+        "phase": "dormant",
+        "selfCredit": 0,
+        "receiptForCredit": null,
+        "lastAttempt": {
+          "eventId": "cyc_mxq8aia6_8372a3",
+          "reason": "unverified",
+          "attemptRef": "completion-claim:gol_mxq82gbb_0f063c"
+        },
+        "applied": [
+          {
+            "eventId": "gol_mxq82gbb_0f063c",
+            "type": "open",
+            "applied": true,
+            "reason": "recorded",
+            "selfCredit": 0,
+            "offer": null,
+            "evidence": null,
+            "phase": "ready"
+          },
+          {
+            "eventId": "cyc_mxq8aia6_8372a3",
+            "type": "attempt",
+            "applied": true,
+            "reason": "recorded",
+            "selfCredit": 0,
+            "offer": null,
+            "evidence": "attempted_unmet",
+            "phase": "dormant"
+          }
+        ]
+      },
+      {
+        "goalId": "gol_mxq8ai7t_c119ee",
+        "seq": 5,
+        "legacyStatus": "active",
+        "legacyCompletedAt": null,
+        "evidence": null,
+        "phase": "ready",
+        "selfCredit": 0,
+        "receiptForCredit": null,
+        "lastAttempt": null,
+        "applied": [
+          {
+            "eventId": "gol_mxq8ai7t_c119ee",
+            "type": "open",
+            "applied": true,
+            "reason": "recorded",
+            "selfCredit": 0,
+            "offer": null,
+            "evidence": null,
+            "phase": "ready"
+          }
+        ]
+      }
+    ]
+  },
+  "conditions": {
+    "A": {
+      "evidence": "off",
+      "sleepAfterCheck": "off",
+      "status": "observed original path",
+      "denominatorGoalRecords": 5,
+      "dispatchedCycles": 5,
+      "legacyCompletedClaims": 4,
+      "verifiedDeliveries": 0,
+      "validDeliveriesBeforeDedupe": 0,
+      "validDeliveriesAfterDedupe": 0,
+      "repeatedDispatchesSameTarget": 0,
+      "repeatedSubmissions": "unknown",
+      "avoidedToolCalls": "unknown",
+      "originalGoalRecovery": "not applicable (no verified resume opportunity)",
+      "firstSleep": null,
+      "truncated": false,
+      "unoccurredDispatchOpportunities": 0,
+      "missedValidDeliveries": "not applicable (no sleep gate)"
+    },
+    "B": {
+      "evidence": "on",
+      "sleepAfterCheck": "off",
+      "status": "mechanical evidence read of original dispatches",
+      "denominatorGoalRecords": 5,
+      "dispatchedCycles": 5,
+      "legacyCompletedClaimsReclassified": 4,
+      "v1EvidenceCounts": {
+        "attempted_unmet": 4,
+        "delivered_self": 0,
+        "satisfied_other": 0,
+        "withdrawn": 0,
+        "verifiedDeliveries": 0,
+        "totalSelfCredit": 0,
+        "offers": 0
+      },
+      "verifiedDeliveries": 0,
+      "validDeliveriesBeforeDedupe": 0,
+      "validDeliveriesAfterDedupe": 0,
+      "repeatedDispatchesSameTarget": 0,
+      "repeatedSubmissions": "unknown",
+      "avoidedToolCalls": "unknown",
+      "originalGoalRecovery": "not applicable (no verified resume opportunity)",
+      "provenWronglyClosedGoals": null,
+      "firstSleep": null,
+      "truncated": false,
+      "unoccurredDispatchOpportunities": 0,
+      "missedValidDeliveries": "not applicable (no sleep gate)"
+    },
+    "C": {
+      "evidence": "off",
+      "sleepAfterCheck": "on",
+      "status": "counterfactual fail-closed truncation proxy; not observed",
+      "counterfactual": true,
+      "denominatorGoalRecords": 5,
+      "firstSleep": {
+        "afterGoalId": "gol_mxq4w48l_8f85e6",
+        "afterGoalSeq": 1,
+        "boundaryCycleId": "cyc_mxq6c623_288cfb",
+        "boundaryAt": "2026-12-16T13:36:33.151Z",
+        "basis": "legacy completion label (not an independent verified receipt) and no verified probe for a successor opportunity"
+      },
+      "dispatchedCyclesKept": 1,
+      "unoccurredDispatchOpportunities": 4,
+      "legacyCompletedClaimsInWindow": 1,
+      "verifiedDeliveries": 0,
+      "validDeliveriesBeforeDedupe": 0,
+      "validDeliveriesAfterDedupe": 0,
+      "repeatedSubmissions": "unknown",
+      "avoidedToolCalls": "unknown",
+      "originalGoalRecovery": "not applicable (no verified resume opportunity)",
+      "missedValidDeliveries": "unknown",
+      "downstream": {
+        "remainingGoalRecords": 4,
+        "recordedDispatchOpportunities": 4,
+        "legacyCompletedClaims": 3,
+        "legacyActiveClaims": 1,
+        "verifiedDeliveries": 0
+      }
+    },
+    "D": {
+      "evidence": "on",
+      "sleepAfterCheck": "on",
+      "status": "counterfactual fail-closed truncation proxy; not observed",
+      "counterfactual": true,
+      "denominatorGoalRecords": 5,
+      "firstSleep": {
+        "afterGoalId": "gol_mxq4w48l_8f85e6",
+        "afterGoalSeq": 1,
+        "boundaryCycleId": "cyc_mxq6c623_288cfb",
+        "boundaryAt": "2026-12-16T13:36:33.151Z",
+        "basis": "attempted_unmet (reason=unverified) after a recorded dispatch; no verified receipt or probe"
+      },
+      "dispatchedCyclesKept": 1,
+      "unoccurredDispatchOpportunities": 4,
+      "v1EvidenceCountsBeforeStop": {
+        "attempted_unmet": 1,
+        "delivered_self": 0,
+        "satisfied_other": 0,
+        "withdrawn": 0
+      },
+      "verifiedDeliveries": 0,
+      "validDeliveriesBeforeDedupe": 0,
+      "validDeliveriesAfterDedupe": 0,
+      "repeatedSubmissions": "unknown",
+      "avoidedToolCalls": "unknown",
+      "originalGoalRecovery": "not applicable (no verified resume opportunity)",
+      "missedValidDeliveries": "unknown",
+      "downstream": {
+        "remainingGoalRecords": 4,
+        "recordedDispatchOpportunities": 4,
+        "legacyCompletedClaims": 3,
+        "legacyActiveClaims": 1,
+        "verifiedDeliveries": 0
+      }
+    }
+  },
+  "unknowns": [
+    "No independently verified receipt or probe exists in this snapshot; whether the four completed claims actually satisfied acceptance criteria is unknown.",
+    "Counterfactual choices after a different evidence display are unknown; no model was invoked.",
+    "C and D truncate the same one observed path; the downstream goals did not occur under those gates, so their increment or duplication is unknown.",
+    "Dispatch is recorded, but real duplicate submission is not; repeated dispatch to the same target would not by itself prove a duplicate submission.",
+    "Tool-call counts and counterfactual saved calls are not recorded in this snapshot; only cycle/dispatch counts are observable.",
+    "A stored dispatch prompt does not by itself prove delivery; T6 has five prompt-bearing cycles and its totalDispatches counter is also five.",
+    "The source records a DSH session id but not an independently authenticated writer/producer identity.",
+    "The snapshot has no cycle.goal_id foreign key; activation/completion cycle-to-goal links are inferred from nearest UTC timestamp order."
+  ]
+}
