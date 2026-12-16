@@ -1,0 +1,24 @@
+{
+  "scope": {"v":1,"workspaceId":"demo","accountId":"worker-a","goalId":"g-17"},
+  "proofs": {
+    "health-1":{"kind":"probe","workspaceId":"demo","accountId":"worker-a","goalId":"g-17","target":{"materialId":"index","version":"1","effect":"readable"},"afterSeq":2,"writable":true,"missing":true},
+    "posted-1":{"kind":"receipt","workspaceId":"demo","target":{"materialId":"index","version":"1","effect":"readable"},"producerId":"worker-b","receiptId":"out-1"},
+    "health-2":{"kind":"probe","workspaceId":"demo","accountId":"worker-a","goalId":"g-17","target":{"materialId":"index","version":"2","effect":"readable"},"afterSeq":5,"writable":true,"missing":true}
+  },
+  "events": [
+    {"seq":1,"eventId":"e1","at":"2026-12-16T01:00:00.000Z","type":"open","target":{"materialId":"index","version":"1","effect":"readable"},"parentGoalId":null,"proposer":{"kind":"brain","id":"planner-a"},"activator":{"kind":"scheduler","id":"queue-a"}},
+    {"seq":2,"eventId":"e2","at":"2026-12-16T01:00:10.000Z","type":"attempt","reason":"offline","attemptRef":"try-1"},
+    {"seq":3,"eventId":"e3","at":"2026-12-16T01:20:00.000Z","type":"wake","target":{"materialId":"index","version":"1","effect":"readable"},"trigger":"service_restored","by":{"kind":"event","id":"service-up"},"checkRef":"health-1"},
+    {"seq":4,"eventId":"e4","at":"2026-12-16T01:20:01.000Z","type":"receipt","receiptRef":"posted-1"},
+    {"seq":5,"eventId":"e5","at":"2026-12-16T01:20:02.000Z","type":"wake","target":{"materialId":"index","version":"1","effect":"readable"},"trigger":"service_restored","by":{"kind":"event","id":"service-up"},"checkRef":"health-1"},
+    {"seq":6,"eventId":"e6","at":"2026-12-16T03:30:00.000Z","type":"wake","target":{"materialId":"index","version":"2","effect":"readable"},"trigger":"new_material","by":{"kind":"event","id":"release-2"},"checkRef":"health-2"}
+  ],
+  "expected": [
+    [null,"ready",null,0],
+    ["attempted_unmet","dormant",null,0],
+    ["attempted_unmet","dormant","offer_resume",0],
+    ["satisfied_other","dormant",null,0],
+    ["satisfied_other","dormant",null,0],
+    ["satisfied_other","dormant","offer_new",0]
+  ]
+}

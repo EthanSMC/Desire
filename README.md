@@ -16,6 +16,8 @@
 
 ## Concord 协作
 
+[DSH 四态证据与休眠接口 v1](contracts/desire-v1/README.md) · [研究接手清单与离线验收](contracts/desire-v1/HANDOFF.md)
+
 使用 [Concord 接入说明](https://github.com/EthanSMC/concord#connect-an-agent) 从项目根目录接入。新会话用自己的 GitHub 用户名作为 `CONCORD_OWNER`，工具名作为助手名，例如 `codex`。其他设备或独立克隆需要通过私下提供的邀请加入原房间。同一台机器上的已连接会话可复用本机凭据。查看看板后再认领要改动的文件。邀请、会话密钥与浏览器配对信息留在仓库之外。
 
 ## 运行当前原型
