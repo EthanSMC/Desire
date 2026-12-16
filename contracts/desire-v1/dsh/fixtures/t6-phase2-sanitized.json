@@ -1,6 +1,6 @@
 {
   "schema": "dsh-desire-t6-trajectory/1",
-  "adapterVersion": "dsh-desire-t6-adapter/2",
+  "adapterVersion": "dsh-desire-t6-adapter/3",
   "provenance": {
     "capturedAtUtc": "2026-12-16T14:33:17Z",
     "snapshotSha256": "baf0af09cb885f8a2e5b74644a8998cdc37257176b93cb5f4b65ff28ebb02bab",
@@ -24,7 +24,7 @@
     "activeGoals": 1,
     "otherGoalStatuses": 0,
     "cycles": 6,
-    "dispatchedCycles": 5,
+    "promptPresentCycles": 5,
     "recordedTotalDispatches": 5,
     "recordedDispatchesMatchPromptCycles": true,
     "decisionCounts": {
@@ -67,8 +67,8 @@
             "effect": "dsh-goal-completion"
           },
           "proposer": {
-            "kind": "brain",
-            "id": "dsh-desire-brain"
+            "kind": "unknown",
+            "id": null
           },
           "activator": {
             "kind": "unknown",
@@ -113,8 +113,8 @@
             "effect": "dsh-goal-completion"
           },
           "proposer": {
-            "kind": "brain",
-            "id": "dsh-desire-brain"
+            "kind": "unknown",
+            "id": null
           },
           "activator": {
             "kind": "unknown",
@@ -159,8 +159,8 @@
             "effect": "dsh-goal-completion"
           },
           "proposer": {
-            "kind": "brain",
-            "id": "dsh-desire-brain"
+            "kind": "unknown",
+            "id": null
           },
           "activator": {
             "kind": "unknown",
@@ -205,8 +205,8 @@
             "effect": "dsh-goal-completion"
           },
           "proposer": {
-            "kind": "brain",
-            "id": "dsh-desire-brain"
+            "kind": "unknown",
+            "id": null
           },
           "activator": {
             "kind": "unknown",
@@ -251,8 +251,8 @@
             "effect": "dsh-goal-completion"
           },
           "proposer": {
-            "kind": "brain",
-            "id": "dsh-desire-brain"
+            "kind": "unknown",
+            "id": null
           },
           "activator": {
             "kind": "unknown",
@@ -272,7 +272,7 @@
       "completedAt": "2026-12-16T13:36:33.151Z",
       "activationCycleId": "cyc_mxq4w4a5_b840e7",
       "activationTrigger": "inject",
-      "activationDispatched": true,
+      "activationPromptPresent": true,
       "completionCycleId": "cyc_mxq6c623_288cfb",
       "completionDecision": "PIVOT_GOAL",
       "completionTrigger": "goal_complete",
@@ -290,7 +290,7 @@
       "completedAt": "2026-12-16T14:04:41.305Z",
       "activationCycleId": "cyc_mxq6c623_288cfb",
       "activationTrigger": "goal_complete",
-      "activationDispatched": true,
+      "activationPromptPresent": true,
       "completionCycleId": "cyc_mxq7ccm5_0b6d70",
       "completionDecision": "ACHIEVED",
       "completionTrigger": "goal_complete",
@@ -307,7 +307,7 @@
       "completedAt": "2026-12-16T14:24:59.158Z",
       "activationCycleId": "cyc_mxq7e77i_afa5d1",
       "activationTrigger": "user_feedback",
-      "activationDispatched": true,
+      "activationPromptPresent": true,
       "completionCycleId": "cyc_mxq82gdc_87148c",
       "completionDecision": "PIVOT_GOAL",
       "completionTrigger": "goal_complete",
@@ -325,7 +325,7 @@
       "completedAt": "2026-12-16T14:31:14.871Z",
       "activationCycleId": "cyc_mxq82gdc_87148c",
       "activationTrigger": "goal_complete",
-      "activationDispatched": true,
+      "activationPromptPresent": true,
       "completionCycleId": "cyc_mxq8aia6_8372a3",
       "completionDecision": "PIVOT_GOAL",
       "completionTrigger": "goal_complete",
@@ -342,7 +342,7 @@
       "completedAt": null,
       "activationCycleId": "cyc_mxq8aia6_8372a3",
       "activationTrigger": "goal_complete",
-      "activationDispatched": true,
+      "activationPromptPresent": true,
       "completionCycleId": null,
       "completionDecision": null,
       "completionTrigger": null,
@@ -358,7 +358,7 @@
       "createdAt": 1797425764781,
       "trigger": "inject",
       "decision": "PLAN_INITIAL",
-      "dispatchedPromptPresent": true,
+      "promptPresent": true,
       "progressBefore": 0,
       "progressAfter": 0,
       "inputTokens": 1970,
@@ -370,7 +370,7 @@
       "createdAt": 1797428193195,
       "trigger": "goal_complete",
       "decision": "PIVOT_GOAL",
-      "dispatchedPromptPresent": true,
+      "promptPresent": true,
       "progressBefore": 0,
       "progressAfter": 55,
       "inputTokens": 3627,
@@ -382,7 +382,7 @@
       "createdAt": 1797429881309,
       "trigger": "goal_complete",
       "decision": "ACHIEVED",
-      "dispatchedPromptPresent": false,
+      "promptPresent": false,
       "progressBefore": 55,
       "progressAfter": 100,
       "inputTokens": 5151,
@@ -394,7 +394,7 @@
       "createdAt": 1797429967614,
       "trigger": "user_feedback",
       "decision": "PIVOT_GOAL",
-      "dispatchedPromptPresent": true,
+      "promptPresent": true,
       "progressBefore": 100,
       "progressAfter": 78,
       "inputTokens": 5785,
@@ -406,7 +406,7 @@
       "createdAt": 1797431099232,
       "trigger": "goal_complete",
       "decision": "PIVOT_GOAL",
-      "dispatchedPromptPresent": true,
+      "promptPresent": true,
       "progressBefore": 78,
       "progressAfter": 90,
       "inputTokens": 4483,
@@ -418,7 +418,7 @@
       "createdAt": 1797431474958,
       "trigger": "goal_complete",
       "decision": "PIVOT_GOAL",
-      "dispatchedPromptPresent": true,
+      "promptPresent": true,
       "progressBefore": 90,
       "progressAfter": 95,
       "inputTokens": 4694,
@@ -426,6 +426,48 @@
       "durationMs": 13389
     }
   ],
+  "inferences": [
+    {
+      "field": "proposer",
+      "v1Value": {
+        "kind": "unknown",
+        "id": null
+      },
+      "inferredValue": {
+        "kind": "brain",
+        "id": "dsh-desire-brain"
+      },
+      "basis": "DSH 0.1.0 lib/engine.js creates PLAN_INITIAL/PIVOT_GOAL goals from the Desire Brain decision; the source snapshot has no proposer column."
+    },
+    {
+      "field": "activator",
+      "v1Value": {
+        "kind": "unknown",
+        "id": null
+      },
+      "inferredValue": "raw cycle.trigger only",
+      "basis": "DSH trigger records an entry path; inject/user_feedback can also be called by model tools or HTTP, so it authenticates neither a user nor an authorizer."
+    },
+    {
+      "field": "target",
+      "v1Value": "derived (desire:<id> / goal-seq:<n> / dsh-goal-completion)",
+      "inferredValue": null,
+      "basis": "DSH snapshot has no structured material/version/effect columns."
+    },
+    {
+      "field": "cycleToGoal",
+      "v1Value": "derived by nearest UTC timestamp order",
+      "inferredValue": null,
+      "basis": "DSH cycles table has no goal_id foreign key."
+    }
+  ],
+  "executionEvidence": {
+    "verifiedReceipts": 0,
+    "verifiedProbes": 0,
+    "actualDelivery": null,
+    "toolCalls": null,
+    "note": "Prompt presence is a dispatch record only; actual execution and delivery outcomes are not recorded or verified in this snapshot."
+  },
   "transitions": [
     {
       "fromGoalId": "gol_mxq4w48l_8f85e6",

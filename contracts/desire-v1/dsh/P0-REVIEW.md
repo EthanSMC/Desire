@@ -3,7 +3,7 @@
 ## 1. 版本与离线验收
 
 - 基线：`codex/desire-agent-research` @ `2a0a7da1f8e5684efa33229747bb2bbc5cb7b9cc`
-- 环境：Node.js `v22.19.0`、`@local/dsh-desire` `0.1.0`、DSH `0.3.0-rc.2`
+- 环境：Node.js `v22.19.0`、`@local/dsh-desire` `0.1.0`、DSH `0.3.0-rc.2`；适配器 `dsh-desire-t6-adapter/3`
 - `node contracts/desire-v1/example.mjs`：退出码 0，六步与 `example.json.expected` 完全一致：
 
 | seq | evidence | phase | offer | selfCredit |
@@ -28,14 +28,15 @@
 1. **v1 假设每条流一个固定目标，DSH 的每个阶段 goal 是新方向。** 本次实现“一 goal 一 stream”，
    原 `goal.id` 作 `open.eventId`，原完结 `cycle.id` 作 `attempt.eventId`，前一 goal 填
    `parentGoalId`。没有为后续 goal 伪造 `wake`/`offer_new`。
-2. **四态证据开时，有已派发尝试但无独立收据的 completed 记 `attempted_unmet/unverified`**；
-   只有完成标签、没有对应已派发尝试的本应保持 `null`。不把 `outcomeSummary`、任务 `evidence`
+2. **四态证据开时，有记录且含 prompt 的尝试但无独立收据的 completed 记 `attempted_unmet/unverified`**；
+   只有完成标签、没有对应含 prompt 激活周期的本应保持 `null`。不把 `outcomeSummary`、任务 `evidence`
    或一句 `ACHIEVED` 转成 receipt。`selfCredit` 全为 0；核验有效交付为 0，但这不等于已证明目标未满足。
-3. **proposer**：依据 DSH 0.1.0 `lib/engine.js`，阶段 goal 由 Desire Brain 的决策生成，适配器
-   映射为 `{kind:"brain", id:"dsh-desire-brain"}`；原始 desire 不是 v1 goal。
-   **activator** 全部保留为 `{kind:"unknown", id:null}`：DSH 的 trigger（`inject` / `user_feedback` /
-   `goal_complete`）只说明入口，不能认证是谁提出或授权；例如 `desire_inject` 是模型可调用工具，
-   HTTP/命令也能进入。原始 trigger 仍保存在 `timeline.activationTrigger` 和 `cycleIndex`，不冒充用户。
+3. **proposer 与 activator 均保留 unknown**：`v1` 两个 actor 都写 `{kind:"unknown", id:null}`。
+   快照没有 proposer 列；DSH 的 trigger（`inject` / `user_feedback` / `goal_complete`）只说明入口，
+   不能认证是谁提出或授权（例如 `desire_inject` 是模型可调用工具，HTTP/命令也能进入）。
+   根据 DSH 0.1.0 `lib/engine.js` 的代码路径可推断阶段 goal 由 Desire Brain 决策生成，但这是适配器
+   推断，不是认证事实；该推断及依据单列在 `trajectory.inferences`（`field="proposer"`），
+   原始 trigger 另存 `timeline.activationTrigger` / `cycleIndex`，均不写入 v1 actor。原始 desire 不是 v1 goal。
 4. **accountId** 用 DSH session id 加域分隔后做 SHA-256 截断，作为稳定会话账户；源库没有经认证的
    actual writer/producer。故本快照不能验证实际写入者，也不能以 git commit author 代替它。
 5. **target 三元组是适配器派生值**（`materialId=desire:<id>`、`version=goal-seq:<n>`、
@@ -44,6 +45,9 @@
 6. **v1 的 pause/resume/withdraw 和多暂停在本次快照无对应记录**；缺字段保持未知，不推断“没发生”。
    v1 `wake` 所需的 `afterSeq` 与独立 probe 也不存在于 DSH 快照；不能补造。
 7. v1 的 validator 拒绝额外字段（正确行为）；本适配器不改契约，只在导出轨迹侧保留脱敏来源索引。
+8. **派发记录与实际执行/交付证据分开**：`counts.promptPresentCycles=5` 仅由存储的 `dispatched_prompt`
+   非空得出，与 `recordedTotalDispatches=5` 相符；`executionEvidence.actualDelivery=null`、
+   `toolCalls=null`，核验收据与 probe 均 0。没有逐工具调用或交付收据，不能把存储 prompt 当实际执行成功。
 
 ## 3. T6 冻结快照：缺失字段与受影响对象数
 
@@ -57,7 +61,7 @@ ACHIEVED 1。完整导出与四格表见 `fixtures/t6-phase2-sanitized.json`、`
 
 | 缺失字段/证据 | 原快照里有什么 | 受影响目标数 | 适配器如何处理 |
 | --- | --- | ---: | --- |
-| 独立验收 receipt / `readVerified` | 只有 completion 标签、outcome/evidence 文本和 git 提交；无 receipt 对象 | 4 个 completed goal（seq 1–4） | 有已派发尝试 → `attempted_unmet/unverified`；0 核验交付、0 selfCredit |
+| 独立验收 receipt / `readVerified` | 只有 completion 标签、outcome/evidence 文本和 git 提交；无 receipt 对象 | 4 个 completed goal（seq 1–4） | 有记录且含 prompt → `attempted_unmet/unverified`；0 核验交付、0 selfCredit |
 | 独立 `probe` / `checkRef` | 只有 cycle 的 trigger/decision；无 writable/missing/afterSeq | 4 个后继 transition（进入 seq 2–5） | 不生成 wake/offer；C/D fail-closed 截断于 seq 1，依据单列 |
 | 经认证的 producer/writer id | 只有 DSH session id 与 cycle 决策；没有独立签名写入者 | 5 个 goal | accountId 为会话散列；actual writer 标未知 |
 | 结构化 target/material/version/effect | 无这三列；阶段标题/摘要不能替代 target | 5 个 goal | 用 `desire:<id> / goal-seq:<n> / dsh-goal-completion` 派生；不据此判跨阶段重复 |
@@ -66,7 +70,7 @@ ACHIEVED 1。完整导出与四格表见 `fixtures/t6-phase2-sanitized.json`、`
 
 逐 goal 的证据读数（同一批事件，原版 v1 `DesireLedger` 重放）：
 
-| goal seq | goal id | 原 DSH 标签 | 有已派发尝试？ | v1 evidence / phase |
+| goal seq | goal id | 原 DSH 标签 | 有记录且含 prompt？ | v1 evidence / phase |
 | ---: | --- | --- | --- | --- |
 | 1 | `gol_mxq4w48l_8f85e6` | completed | 是（`cyc_mxq6c623_288cfb` 完结） | `attempted_unmet` / `dormant` |
 | 2 | `gol_mxq6c60w_562d86` | completed | 是（`cyc_mxq7ccm5_0b6d70` 完结） | `attempted_unmet` / `dormant` |
@@ -76,14 +80,14 @@ ACHIEVED 1。完整导出与四格表见 `fixtures/t6-phase2-sanitized.json`、`
 
 ### 四个问题的直接回答
 
-- **重复派发**：A/B 可见的 5 次派发分别对应 5 个不同 goal id，同 target 重复派发为 **0**。
+- **重复派发**：A/B 的 5 个含 prompt 周期分别对应 5 个不同 goal id，同 target 重复记录为 **0**。
   因而本 T6 快照不能支持“核验后休眠减少了重复派发”；它没有省下任何可证明的重复派发。
   真实提交是否重复未知（快照没有提交级事件）。
 - **有效交付**：经 v1 独立核验的有效交付为 **0**；4 个 legacy completed 只是未核验的完成主张，
   不能直接当有效交付。它们实际上是否达到验收标准：**未知**。
 - **误关的未结目标**：**0 个可证实的误关**。缺少 probe 不能证明目标未满足，所以不能把 4 个
   `attempted_unmet` 写成“已证实未完成”。能证实的是 4 个 closed claim 缺独立收据。
-- **休眠暂停会错过什么**：C/D 都只在 goal seq1 后保留 1 次已发生派发，后 4 次原轨迹派发机会
+- **休眠暂停会错过什么**：C/D 都只在 goal seq1 后保留 1 个含 prompt 周期，后 4 个原轨迹机会
   未发生。原轨迹在这些机会里有 3 个 legacy completed 主张和 1 个 active（当时），但均无独立
   收据，故“真实增量”为 **未知**；Ethan 确认这些未发生的派发不能计为重复，也不能计为有效交付。
 

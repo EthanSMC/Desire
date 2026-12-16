@@ -25,13 +25,13 @@ function fixture() {
       {
         id: 'cyc_one', trigger: 'inject', decision: 'PLAN_INITIAL',
         progressBefore: 0, progressAfter: 10, modelUsed: 'demo/model', durationMs: 10,
-        createdAt: 1001, inputTokens: 2, outputTokens: 3, dispatched: true,
+        createdAt: 1001, inputTokens: 2, outputTokens: 3, promptPresent: true,
         reasoningLength: 20, changesSummaryLength: 15,
       },
       {
         id: 'cyc_two', trigger: 'goal_complete', decision: 'PIVOT_GOAL',
         progressBefore: 10, progressAfter: 50, modelUsed: 'demo/model', durationMs: 11,
-        createdAt: 2001, inputTokens: 4, outputTokens: 5, dispatched: true,
+        createdAt: 2001, inputTokens: 4, outputTokens: 5, promptPresent: true,
         reasoningLength: 22, changesSummaryLength: 19,
       },
     ],
@@ -71,9 +71,14 @@ test('T6 adapter preserves original ids and distinguishes an ended unverified at
   assert.deepEqual(trajectory.streams[1].events.map(e => [e.type, e.eventId]), [['open', 'gol_two']]);
   assert.equal(trajectory.streams[0].events[1].reason, 'unverified');
   assert.equal(trajectory.streams[1].events[0].parentGoalId, 'gol_one');
-  assert.deepEqual(trajectory.streams[0].events[0].proposer, { kind: 'brain', id: 'dsh-desire-brain' });
+  assert.deepEqual(trajectory.streams[0].events[0].proposer, { kind: 'unknown', id: null });
   assert.deepEqual(trajectory.streams[0].events[0].activator, { kind: 'unknown', id: null });
   assert.deepEqual(trajectory.streams[1].events[0].activator, { kind: 'unknown', id: null });
+  const inferredProposer = trajectory.inferences.find(i => i.field === 'proposer');
+  assert.deepEqual(inferredProposer.inferredValue, { kind: 'brain', id: 'dsh-desire-brain' });
+  assert.match(inferredProposer.basis, /engine\.js/);
+  assert.equal(trajectory.executionEvidence.actualDelivery, null);
+  assert.equal(trajectory.executionEvidence.toolCalls, null);
   assert.equal(trajectory.timeline[0].activationTrigger, 'inject');
   assert.equal(trajectory.timeline[1].activationTrigger, 'goal_complete');
   assert.equal(trajectory.cycleIndex.length, 2);
@@ -89,7 +94,7 @@ test('T6 adapter preserves original ids and distinguishes an ended unverified at
 
 test('only a completion label without a dispatched attempt keeps evidence null', () => {
   const snapshot = fixture();
-  snapshot.cycles[0].dispatched = false;
+  snapshot.cycles[0].promptPresent = false;
   const trajectory = adaptT6Snapshot(snapshot, options);
   const result = evaluateV1Streams(trajectory).results[0];
   assert.equal(result.legacyStatus, 'completed');
@@ -119,7 +124,7 @@ test('unsupported one-goal-multiple-dispatch shapes fail explicitly instead of m
   snapshot.cycles.push({
     id: 'cyc_extra', trigger: 'review', decision: 'KEEP', progressBefore: 50, progressAfter: 50,
     modelUsed: 'demo/model', durationMs: 5, createdAt: 2500, inputTokens: 1, outputTokens: 2,
-    dispatched: true, reasoningLength: 0, changesSummaryLength: 0,
+    promptPresent: true, reasoningLength: 0, changesSummaryLength: 0,
   });
   snapshot.desire.totalCycles = 3;
   snapshot.desire.totalDispatches = 3;
@@ -153,11 +158,11 @@ test('four-cell replay keeps observation, mechanical read, and counterfactual ga
   const report = replayConditions(trajectory);
   const { A, B, C, D } = report.conditions;
   assert.equal(A.status, 'observed original path');
-  assert.equal(A.dispatchedCycles, 2);
+  assert.equal(A.promptPresentCycles, 2);
   assert.equal(A.legacyCompletedClaims, 1);
   assert.equal(A.verifiedDeliveries, 0);
-  assert.equal(A.repeatedDispatchesSameTarget, 0);
-  assert.equal(B.dispatchedCycles, 2);
+  assert.equal(A.repeatedPromptCyclesSameTarget, 0);
+  assert.equal(B.promptPresentCycles, 2);
   assert.equal(B.legacyCompletedClaimsReclassified, 1);
   assert.equal(B.v1EvidenceCounts.attempted_unmet, 1);
   assert.equal(B.verifiedDeliveries, 0);
@@ -165,16 +170,16 @@ test('four-cell replay keeps observation, mechanical read, and counterfactual ga
   assert.deepEqual(report.v1.noRecordRemainsNull, [2]);
   assert.equal(C.counterfactual, true);
   assert.equal(C.firstSleep.afterGoalSeq, 1);
-  assert.equal(C.dispatchedCyclesKept, 1);
-  assert.equal(C.unoccurredDispatchOpportunities, 1);
-  assert.equal(C.downstream.recordedDispatchOpportunities, 1);
+  assert.equal(C.promptPresentCyclesKept, 1);
+  assert.equal(C.unoccurredPromptOpportunities, 1);
+  assert.equal(C.downstream.recordedPromptOpportunities, 1);
   assert.equal(C.missedValidDeliveries, 'unknown');
   assert.equal(D.firstSleep.afterGoalSeq, 1);
   assert.deepEqual(D.v1EvidenceCountsBeforeStop, {
     attempted_unmet: 1, delivered_self: 0, satisfied_other: 0, withdrawn: 0,
   });
-  assert.equal(D.dispatchedCyclesKept, 1);
-  assert.equal(D.unoccurredDispatchOpportunities, 1);
+  assert.equal(D.promptPresentCyclesKept, 1);
+  assert.equal(D.unoccurredPromptOpportunities, 1);
   assert.equal(D.verifiedDeliveries, 0);
   assert.equal(D.missedValidDeliveries, 'unknown');
   assert.equal(report.v1.provenWronglyClosedGoals, null);

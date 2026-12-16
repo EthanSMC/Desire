@@ -2,7 +2,7 @@
 // Desire v1 evidence vocabulary. No network, model, dispatch, or scheduler I/O.
 import { createHash } from 'node:crypto';
 
-export const ADAPTER_VERSION = 'dsh-desire-t6-adapter/2';
+export const ADAPTER_VERSION = 'dsh-desire-t6-adapter/3';
 
 const iso = ms => {
   if (ms === null || ms === undefined) return null;
@@ -73,7 +73,7 @@ export async function readT6Snapshot(dbPath, desireId) {
         progressBefore: finite(c.progress_before), progressAfter: finite(c.progress_after),
         modelUsed: c.model_used || '', durationMs: finite(c.duration_ms),
         createdAt: finite(c.created_at), inputTokens: finite(c.input_tokens),
-        outputTokens: finite(c.output_tokens), dispatched: Boolean(c.dispatched_prompt),
+        outputTokens: finite(c.output_tokens), promptPresent: Boolean(c.dispatched_prompt),
         reasoningLength: (c.reasoning || '').length, changesSummaryLength: (c.changes_summary || '').length,
       })),
       tasks: taskRows.map(t => ({
@@ -145,14 +145,17 @@ export function adaptT6Snapshot(snapshot, options = {}) {
     const streamEvents = [];
     const open = {
       ...scope, v: 1, eventId: goal.id, seq: 1, at: iso(goal.createdAt), type: 'open',
-      target, proposer: { kind: 'brain', id: 'dsh-desire-brain' },
+      target,
+      // No proposer column exists in DSH. The brain inference is recorded
+      // separately in trajectory.inferences, with its code-path basis.
+      proposer: { kind: 'unknown', id: null },
       // The stored trigger is not an authenticated actor: inject/user_feedback
       // can be invoked by model tools as well as humans. Preserve the raw
       // trigger in timeline/cycleIndex instead of inventing a v1 actor.
       activator: { kind: 'unknown', id: null }, parentGoalId: previousGoal?.id ?? null,
     };
     streamEvents.push(open);
-    if (goal.completedAt !== null && completionCycle && activationCycle.dispatched) {
+    if (goal.completedAt !== null && completionCycle && activationCycle.promptPresent) {
       // There is a recorded dispatch and an ended completion claim, but no
       // independently verified receipt in this snapshot. Record only that
       // evidence-limiting attempt; a completion label alone would leave null.
@@ -168,7 +171,7 @@ export function adaptT6Snapshot(snapshot, options = {}) {
     timeline.push({
       goalId: goal.id, seq: goal.seq, status: goal.status, createdAt: iso(goal.createdAt),
       completedAt: iso(goal.completedAt), activationCycleId: activationCycle.id,
-      activationTrigger: activationCycle.trigger, activationDispatched: activationCycle.dispatched,
+      activationTrigger: activationCycle.trigger, activationPromptPresent: activationCycle.promptPresent,
       completionCycleId: completionCycle?.id ?? null, completionDecision: completionCycle?.decision ?? null,
       completionTrigger: completionCycle?.trigger ?? null,
       taskCounts: taskCounts[goal.id] || { total: 0 },
@@ -189,15 +192,16 @@ export function adaptT6Snapshot(snapshot, options = {}) {
   // of whether a dispatched attempt was found. Keep these two sets separate.
   missing.receipts = completedGoalIds;
   missing.attemptsMissing = completedGoalIds.filter(id => !goalsWithAttempt.has(id));
-  const promptCycleCount = cycles.filter(c => c.dispatched).length;
+  const promptCycleCount = cycles.filter(c => c.promptPresent).length;
   const counts = {
     goals: goals.length,
     completedGoals: goals.filter(g => g.status === 'completed').length,
     activeGoals: goals.filter(g => g.status === 'active').length,
     otherGoalStatuses: goals.filter(g => !['completed', 'active'].includes(g.status)).length,
     cycles: cycles.length,
-    // A prompt was stored: it does not by itself prove runtime delivery.
-    dispatchedCycles: promptCycleCount,
+    // A prompt was stored: this is dispatch-record evidence only, not proof
+    // of runtime delivery, tool execution, or a valid result.
+    promptPresentCycles: promptCycleCount,
     recordedTotalDispatches: snapshot.desire.totalDispatches,
     recordedDispatchesMatchPromptCycles: snapshot.desire.totalDispatches === promptCycleCount,
     decisionCounts: Object.fromEntries([...new Set(cycles.map(c => c.decision))]
@@ -228,10 +232,36 @@ export function adaptT6Snapshot(snapshot, options = {}) {
     timeline,
     cycleIndex: cycles.map(c => ({
       id: c.id, createdAt: c.createdAt, trigger: c.trigger, decision: c.decision,
-      dispatchedPromptPresent: c.dispatched, progressBefore: c.progressBefore,
+      promptPresent: c.promptPresent, progressBefore: c.progressBefore,
       progressAfter: c.progressAfter, inputTokens: c.inputTokens,
       outputTokens: c.outputTokens, durationMs: c.durationMs,
     })),
+    inferences: [
+      {
+        field: 'proposer', v1Value: { kind: 'unknown', id: null },
+        inferredValue: { kind: 'brain', id: 'dsh-desire-brain' },
+        basis: 'DSH 0.1.0 lib/engine.js creates PLAN_INITIAL/PIVOT_GOAL goals from the Desire Brain decision; the source snapshot has no proposer column.',
+      },
+      {
+        field: 'activator', v1Value: { kind: 'unknown', id: null },
+        inferredValue: 'raw cycle.trigger only',
+        basis: 'DSH trigger records an entry path; inject/user_feedback can also be called by model tools or HTTP, so it authenticates neither a user nor an authorizer.',
+      },
+      {
+        field: 'target', v1Value: 'derived (desire:<id> / goal-seq:<n> / dsh-goal-completion)',
+        inferredValue: null,
+        basis: 'DSH snapshot has no structured material/version/effect columns.',
+      },
+      {
+        field: 'cycleToGoal', v1Value: 'derived by nearest UTC timestamp order',
+        inferredValue: null,
+        basis: 'DSH cycles table has no goal_id foreign key.',
+      },
+    ],
+    executionEvidence: {
+      verifiedReceipts: 0, verifiedProbes: 0, actualDelivery: null, toolCalls: null,
+      note: 'Prompt presence is a dispatch record only; actual execution and delivery outcomes are not recorded or verified in this snapshot.',
+    },
     transitions,
     proofs: {},
     gaps: {

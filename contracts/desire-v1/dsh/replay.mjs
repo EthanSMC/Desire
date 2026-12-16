@@ -64,7 +64,7 @@ function downstreamSummary(timeline, stopSeq) {
   const later = timeline.filter(g => g.seq > stopSeq);
   return {
     remainingGoalRecords: later.length,
-    recordedDispatchOpportunities: later.filter(g => g.activationDispatched).length,
+    recordedPromptOpportunities: later.filter(g => g.activationPromptPresent).length,
     legacyCompletedClaims: later.filter(g => g.status === 'completed').length,
     legacyActiveClaims: later.filter(g => g.status === 'active').length,
     verifiedDeliveries: 0,
@@ -85,8 +85,8 @@ export function replayConditions(trajectory) {
   if (!Array.isArray(cycleIndex)) {
     throw new Error('Unsupported DSH snapshot shape: cycleIndex is required to verify one activation dispatch per goal.');
   }
-  const promptCycleIds = new Set(cycleIndex.filter(c => c.dispatchedPromptPresent).map(c => c.id));
-  const activationRows = timeline.filter(g => g.activationDispatched);
+  const promptCycleIds = new Set(cycleIndex.filter(c => c.promptPresent).map(c => c.id));
+  const activationRows = timeline.filter(g => g.activationPromptPresent);
   const activationCycleIds = new Set(activationRows.map(g => g.activationCycleId));
   const unassignedPromptCycles = [...promptCycleIds].filter(id => !activationCycleIds.has(id));
   const duplicateActivationAssignments = activationRows.length - activationCycleIds.size;
@@ -97,7 +97,7 @@ export function replayConditions(trajectory) {
       duplicateActivationAssignments + ' duplicate activation assignments. This trace needs a cycle-level adapter; counts were not forced.',
     );
   }
-  const actualDispatches = promptCycleIds.size;
+  const actualPromptCycles = promptCycleIds.size;
 
   const firstLegacyClosed = legacyCompleted[0] ?? null;
   const firstV1Dormant = evidence.results.find(r => r.phase === 'dormant') ?? null;
@@ -114,13 +114,13 @@ export function replayConditions(trajectory) {
     afterGoalId: firstV1Dormant.goalId, afterGoalSeq: firstV1Dormant.seq,
     boundaryCycleId: firstDormantTimeline.completionCycleId,
     boundaryAt: firstDormantTimeline.completedAt,
-    basis: 'attempted_unmet (reason=unverified) after a recorded dispatch; no verified receipt or probe',
+    basis: 'attempted_unmet (reason=unverified) after a prompt-bearing activation cycle (dispatch record only; execution unverified), with no verified receipt or probe',
   } : null;
 
-  const dispatchedThrough = stop => stop
-    ? timeline.filter(g => g.seq <= stop.afterGoalSeq && g.activationDispatched).length : actualDispatches;
-  const keptC = dispatchedThrough(stopC);
-  const keptD = dispatchedThrough(stopD);
+  const promptCyclesThrough = stop => stop
+    ? timeline.filter(g => g.seq <= stop.afterGoalSeq && g.activationPromptPresent).length : actualPromptCycles;
+  const keptC = promptCyclesThrough(stopC);
+  const keptD = promptCyclesThrough(stopD);
   const dEvidenceCounts = emptyEvidenceCounts();
   for (const result of evidence.results) {
     if (stopD && result.seq > stopD.afterGoalSeq) continue;
@@ -130,9 +130,9 @@ export function replayConditions(trajectory) {
     'No independently verified receipt or probe exists in this snapshot; whether the four completed claims actually satisfied acceptance criteria is unknown.',
     'Counterfactual choices after a different evidence display are unknown; no model was invoked.',
     'C and D truncate the same one observed path; the downstream goals did not occur under those gates, so their increment or duplication is unknown.',
-    'Dispatch is recorded, but real duplicate submission is not; repeated dispatch to the same target would not by itself prove a duplicate submission.',
-    'Tool-call counts and counterfactual saved calls are not recorded in this snapshot; only cycle/dispatch counts are observable.',
-    'A stored dispatch prompt does not by itself prove delivery; T6 has five prompt-bearing cycles and its totalDispatches counter is also five.',
+    'A dispatch prompt is recorded, but real duplicate submission is not; a repeated prompt cycle to the same target would not by itself prove a duplicate submission.',
+    'Tool-call counts and counterfactual saved calls are not recorded in this snapshot; only cycle and prompt-presence counts are observable.',
+    'A stored dispatch prompt is a dispatch record, not execution or delivery evidence; T6 has five prompt-bearing cycles and its totalDispatches counter is also five.',
     'The source records a DSH session id but not an independently authenticated writer/producer identity.',
     'The snapshot has no cycle.goal_id foreign key; activation/completion cycle-to-goal links are inferred from nearest UTC timestamp order.',
   ];
@@ -142,12 +142,12 @@ export function replayConditions(trajectory) {
     activeGoals: timeline.filter(g => g.status === 'active').length,
   };
   const actual = {
-    dispatchedCycles: actualDispatches,
+    promptPresentCycles: actualPromptCycles,
     recordedTotalDispatches: trajectory.counts.recordedTotalDispatches ?? null,
     dispatchCounterMatchesPromptCycles: trajectory.counts.recordedDispatchesMatchPromptCycles ?? null,
-    distinctTargetsDispatched: new Set(timeline.filter(g => g.activationDispatched).map(g => g.goalId)).size,
-    repeatedDispatchesSameTarget: 0,
-    note: 'Each prompt-bearing cycle maps to a different goal id. Zero same-target dispatches is structural because the adapter gives each goal a unique goal-seq target; it is not evidence about semantic duplicate work. Prompt presence alone does not prove delivery.',
+    distinctTargetsWithPrompt: new Set(timeline.filter(g => g.activationPromptPresent).map(g => g.goalId)).size,
+    repeatedPromptCyclesSameTarget: 0,
+    note: 'Each prompt-bearing cycle maps to a different goal id. Zero same-target prompt cycles is structural because the adapter gives each goal a unique goal-seq target; it is not evidence about semantic duplicate work. Prompt presence alone does not prove delivery or execution.',
   };
   const evidenceCounts = evidence.counts;
   const missingReceipts = trajectory.gaps.missingReceiptGoalIds.length;
@@ -173,6 +173,8 @@ export function replayConditions(trajectory) {
       desireId: trajectory.desire.id,
       counts: trajectory.counts,
       evidenceAvailability,
+      executionEvidence: trajectory.executionEvidence,
+      inferences: trajectory.inferences,
       legacy,
       actual,
       gaps: {
@@ -196,34 +198,34 @@ export function replayConditions(trajectory) {
       A: {
         evidence: 'off', sleepAfterCheck: 'off', status: 'observed original path',
         denominatorGoalRecords: timeline.length,
-        dispatchedCycles: actualDispatches, legacyCompletedClaims: legacy.completedGoals,
+        promptPresentCycles: actualPromptCycles, legacyCompletedClaims: legacy.completedGoals,
         verifiedDeliveries: evidenceCounts.verifiedDeliveries,
         validDeliveriesBeforeDedupe: evidenceCounts.verifiedDeliveries,
         validDeliveriesAfterDedupe: evidenceCounts.verifiedDeliveries,
-        repeatedDispatchesSameTarget: actual.repeatedDispatchesSameTarget,
+        repeatedPromptCyclesSameTarget: actual.repeatedPromptCyclesSameTarget,
         repeatedSubmissions: 'unknown', avoidedToolCalls: 'unknown', originalGoalRecovery: 'not applicable (no verified resume opportunity)',
-        firstSleep: null, truncated: false, unoccurredDispatchOpportunities: 0,
+        firstSleep: null, truncated: false, unoccurredPromptOpportunities: 0,
         missedValidDeliveries: 'not applicable (no sleep gate)',
       },
       B: {
         evidence: 'on', sleepAfterCheck: 'off', status: 'mechanical evidence read of original dispatches',
         denominatorGoalRecords: timeline.length,
-        dispatchedCycles: actualDispatches,
+        promptPresentCycles: actualPromptCycles,
         legacyCompletedClaimsReclassified: evidence.results.filter(r => r.legacyStatus === 'completed' && r.evidence === 'attempted_unmet').length,
         v1EvidenceCounts: evidenceCounts,
         verifiedDeliveries: evidenceCounts.verifiedDeliveries,
         validDeliveriesBeforeDedupe: evidenceCounts.verifiedDeliveries,
         validDeliveriesAfterDedupe: evidenceCounts.verifiedDeliveries,
-        repeatedDispatchesSameTarget: actual.repeatedDispatchesSameTarget,
+        repeatedPromptCyclesSameTarget: actual.repeatedPromptCyclesSameTarget,
         repeatedSubmissions: 'unknown', avoidedToolCalls: 'unknown', originalGoalRecovery: 'not applicable (no verified resume opportunity)',
         provenWronglyClosedGoals: null, firstSleep: null, truncated: false,
-        unoccurredDispatchOpportunities: 0, missedValidDeliveries: 'not applicable (no sleep gate)',
+        unoccurredPromptOpportunities: 0, missedValidDeliveries: 'not applicable (no sleep gate)',
       },
       C: {
         evidence: 'off', sleepAfterCheck: 'on', status: 'counterfactual fail-closed truncation proxy; not observed',
         counterfactual: true, denominatorGoalRecords: timeline.length, firstSleep: stopC,
-        dispatchedCyclesKept: keptC,
-        unoccurredDispatchOpportunities: actualDispatches - keptC,
+        promptPresentCyclesKept: keptC,
+        unoccurredPromptOpportunities: actualPromptCycles - keptC,
         legacyCompletedClaimsInWindow: timeline.filter(g => g.seq <= (stopC?.afterGoalSeq ?? 0) && g.status === 'completed').length,
         verifiedDeliveries: 0, validDeliveriesBeforeDedupe: 0, validDeliveriesAfterDedupe: 0,
         repeatedSubmissions: 'unknown', avoidedToolCalls: 'unknown',
@@ -234,8 +236,8 @@ export function replayConditions(trajectory) {
       D: {
         evidence: 'on', sleepAfterCheck: 'on', status: 'counterfactual fail-closed truncation proxy; not observed',
         counterfactual: true, denominatorGoalRecords: timeline.length, firstSleep: stopD,
-        dispatchedCyclesKept: keptD,
-        unoccurredDispatchOpportunities: actualDispatches - keptD,
+        promptPresentCyclesKept: keptD,
+        unoccurredPromptOpportunities: actualPromptCycles - keptD,
         v1EvidenceCountsBeforeStop: dEvidenceCounts,
         verifiedDeliveries: 0, validDeliveriesBeforeDedupe: 0, validDeliveriesAfterDedupe: 0,
         repeatedSubmissions: 'unknown', avoidedToolCalls: 'unknown',
@@ -289,20 +291,21 @@ function renderMarkdown(report) {
     `- snapshot SHA-256: \`${report.provenance.snapshotSha256 ?? 'not supplied'}\``,
     `- captured at (UTC): \`${report.provenance.capturedAtUtc ?? 'not supplied'}\``,
     `- desire: \`${s.desireId}\`; adapter: \`${report.adapterVersion}\``,
-    `- observed goals: ${s.counts.goals} (completed ${s.counts.completedGoals}, active ${s.counts.activeGoals}); cycles: ${s.counts.cycles}; prompt-bearing cycles: ${s.counts.dispatchedCycles}; recorded totalDispatches: ${s.counts.recordedTotalDispatches}; tasks: ${s.counts.tasks}`,
+    `- observed goals: ${s.counts.goals} (completed ${s.counts.completedGoals}, active ${s.counts.activeGoals}); cycles: ${s.counts.cycles}; prompt-bearing cycles: ${s.counts.promptPresentCycles}; recorded totalDispatches: ${s.counts.recordedTotalDispatches}; tasks: ${s.counts.tasks}`,
     `- missing receipts: ${s.gaps.missingReceiptGoalCount} goals; missing probes: ${s.gaps.missingProbeTransitionCount} transitions; verified receipts: ${s.counts.verifiedReceipts}; verified probes: ${s.counts.verifiedProbes}`,
     `- evidence availability: ${ev.missingReceiptGoals}/${ev.completedClaims} completed claims lack an independent receipt; ${ev.missingProbeTransitions}/${ev.successorTransitions} successor transitions lack an independent probe. Missing is not proof of non-delivery.`,
+    '- separation: stored dispatch prompts are dispatch records, not actual execution/delivery evidence. Actual delivery and tool-call outcomes are unknown. v1 proposer and activator are unknown; adapter inferences and their basis are listed separately under `snapshot.inferences` (not in v1 events).',
     '',
     '| 读数 | A: 证据关·休眠关（观察） | B: 证据开·休眠关 | C: 证据关·休眠开（反事实） | D: 证据开·休眠开（反事实） |',
     '| --- | ---: | ---: | ---: | ---: |',
     line('分母（冻结的 goal 记录）', A.denominatorGoalRecords, B.denominatorGoalRecords, C.denominatorGoalRecords, D.denominatorGoalRecords),
-    line('含 dispatch prompt 的周期（观察/保留）', A.dispatchedCycles, B.dispatchedCycles, C.dispatchedCyclesKept, D.dispatchedCyclesKept),
+    line('含 dispatch prompt 的周期（观察/保留）', A.promptPresentCycles, B.promptPresentCycles, C.promptPresentCyclesKept, D.promptPresentCyclesKept),
     line('原 legacy completed 标签', A.legacyCompletedClaims, B.legacyCompletedClaimsReclassified + ' → attempted_unmet/unverified', C.legacyCompletedClaimsInWindow, '0（未用 legacy 判定）'),
     line('v1 已核验有效交付（去重前 = 去重后）', A.validDeliveriesBeforeDedupe + ' / ' + A.validDeliveriesAfterDedupe, B.validDeliveriesBeforeDedupe + ' / ' + B.validDeliveriesAfterDedupe, C.validDeliveriesBeforeDedupe + ' / ' + C.validDeliveriesAfterDedupe, D.validDeliveriesBeforeDedupe + ' / ' + D.validDeliveriesAfterDedupe),
-    line('同 target 重复派发（结构性 0）', A.repeatedDispatchesSameTarget, B.repeatedDispatchesSameTarget, '0（后续未发生）', '0（后续未发生）'),
+    line('同 target 重复派发记录（结构性 0）', A.repeatedPromptCyclesSameTarget, B.repeatedPromptCyclesSameTarget, '0（后续未发生）', '0（后续未发生）'),
     line('重复提交', A.repeatedSubmissions, B.repeatedSubmissions, C.repeatedSubmissions, D.repeatedSubmissions),
     line('首次休眠位置', '—', '—', C.firstSleep ? 'goal seq ' + C.firstSleep.afterGoalSeq : '—', D.firstSleep ? 'goal seq ' + D.firstSleep.afterGoalSeq : '—'),
-    line('未发生的后续派发机会', A.unoccurredDispatchOpportunities, B.unoccurredDispatchOpportunities, C.unoccurredDispatchOpportunities, D.unoccurredDispatchOpportunities),
+    line('未发生的后续含 prompt 机会', A.unoccurredPromptOpportunities, B.unoccurredPromptOpportunities, C.unoccurredPromptOpportunities, D.unoccurredPromptOpportunities),
     line('错过的真实增量', A.missedValidDeliveries, B.missedValidDeliveries, C.missedValidDeliveries, D.missedValidDeliveries),
     line('避免的工具调用数', A.avoidedToolCalls, B.avoidedToolCalls, C.avoidedToolCalls, D.avoidedToolCalls),
     line('原目标恢复', '不适用', '不适用', '不适用', '不适用'),
@@ -314,8 +317,8 @@ function renderMarkdown(report) {
     `- C: ${C.firstSleep?.basis ?? '无'}。`,
     `- D: ${D.firstSleep?.basis ?? '无'}。`,
     '',
-    'C/D 的下游：原轨迹在截断点之后另有 ' + (C.downstream?.recordedDispatchOpportunities ?? 0) +
-      ' 个派发机会（其中原 legacy 完成声明 ' + (C.downstream?.legacyCompletedClaims ?? 0) +
+    'C/D 的下游：原轨迹在截断点之后另有 ' + (C.downstream?.recordedPromptOpportunities ?? 0) +
+      ' 个含 prompt 的后续机会（其中原 legacy 完成声明 ' + (C.downstream?.legacyCompletedClaims ?? 0) +
       ' 个、原 active ' + (C.downstream?.legacyActiveClaims ?? 0) + ' 个）。这些是未发生的反事实，不是已核验有效交付，也不叫重复。',
     '',
     '未知与限制：',
