@@ -4,6 +4,8 @@
 
 [时间线与逐步回放](local/clock.html) · [措辞实验结果](RETURN.md) · [跨时段统计](../runs/longitudinal/summary.json) · [每次动作与结果](../runs/longitudinal/paths.csv)
 
+[最新再分析与 06R 复验方案](CONTINUATION.md) · [实验 12：故障时会不会换路](../experiments/adaptation/PLAN.md) · [独立执行包](../experiments/replication/README.md)
+
 ## 数据范围
 
 目前只完成第一次跨时段复归。第二次复归和实验 11 于北京时间 2026 年 12 月 16 日 21:43 启动，较计划晚约 23 分钟，随后在采集中暂停。部分返回保留在本机，不计入完整时段的统计。后续时段尚未执行。原始事件与本地交互回放链接需配套的私有数据目录。
